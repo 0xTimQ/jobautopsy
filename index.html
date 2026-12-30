@@ -42,7 +42,7 @@
           }
         }
         document.addEventListener("click", function (e) {
-          var t = e.target && e.target.closest ? e.target.closest("#follow-btn, #pro-btn") : null;
+          var t = e.target && e.target.closest ? e.target.closest("#follow-btn, #pro-btn, #skip-btn") : null;
           if (!t) return;
           if (t.id === "follow-btn") {
             gcEvent("follow-click", "Gate Follow Click");
@@ -52,6 +52,8 @@
             if (/^https?:\/\/(www\.)?(x\.com|twitter\.com)\//i.test(val)) {
               gcEvent("copylink-bonus", "Gate Copy-Link Bonus");
             }
+          } else if (t.id === "skip-btn") {
+            gcEvent("skip-bonus", "Gate Skip Bonus");
           }
         }, true);
       })();
