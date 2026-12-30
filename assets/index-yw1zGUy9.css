@@ -420,3 +420,68 @@
 
 .custom-result-shell,.custom-result-shell .result-copy,.custom-result-shell .score,.custom-result-shell .summary>*,.custom-result-shell .task-grid>*,.custom-result-shell .role-grid>*,.custom-result-shell .month-grid>*,.custom-result-shell .prompt-grid>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .custom-result-shell *{overflow-wrap:anywhere}
+
+
+/* Gate teaser and personal risk toggles */
+.gate-teaser{margin-top:12px;padding:10px 9px 9px;border:1.5px solid rgba(20,20,20,.18);border-radius:14px;background:#fff9e4;text-align:center}
+.gate-teaser-pills{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px}
+.gate-teaser-pill{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:0;padding:4px 6px;border:1px solid rgba(20,20,20,.16);border-radius:999px;background:#fffdf6;color:var(--ink);font:800 11px/1.2 var(--body);white-space:nowrap}
+.gate-teaser-pill b{padding:1px 4px;border-radius:999px;font-weight:900}
+.gate-teaser-pill b.high{background:#ffe1d7;color:#b52e17}
+.gate-teaser-pill b.medium{background:#ffeebc;color:#855500}
+.gate-teaser-line{margin-top:6px;color:var(--muted);font:700 11px/1.3 var(--body)}
+.entry-gate .skip-link{opacity:1 !important;visibility:visible !important;animation:none !important;color:var(--muted) !important;font-size:14px !important;font-weight:700 !important;min-height:40px;padding:9px 4px !important}
+.entry-gate .skip-link:hover{color:var(--ink) !important}
+@media(max-width:760px){
+ .gate-teaser{margin-top:10px;padding:8px 6px}
+ .gate-teaser-pill{font-size:10.5px;padding:4px 5px;gap:2px}
+}
+@media(max-width:350px){.gate-teaser-pill{font-size:10px;padding:3px 5px}}
+
+.kit .task-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.task-grid>*{min-width:0}
+.personal-risk{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:16px 0 18px;padding:16px 18px;border:2px solid var(--ink);border-radius:20px;background:#fff9e4;box-shadow:0 4px 0 var(--ink)}
+.personal-risk-copy{min-width:0}
+.personal-risk-copy h3{margin:0 0 4px;font:700 23px/1.15 var(--display);letter-spacing:-.02em}
+.personal-risk-copy p{margin:0;color:var(--muted);font-size:14px;font-weight:600;line-height:1.4}
+.personal-risk-status{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;min-width:0}
+.personal-risk-badge{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 12px;border:1.5px solid var(--ink);border-radius:999px;background:var(--butter);font-size:14px;font-weight:800;line-height:1.2}
+.personal-risk-badge strong{font:700 21px/1 var(--display);color:var(--cobalt)}
+.personal-risk-delta:empty{display:none}
+.personal-risk-delta .safer{color:#126b3d;font-weight:800}
+.personal-risk-delta .higher{color:#b93620;font-weight:800}
+.personal-risk-reset{min-height:36px;padding:6px 12px;border:1.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:800 13px/1 var(--body)}
+.personal-risk-reset[hidden]{display:none}
+.personal-risk-reset:hover{background:var(--butter)}
+.task-grid .personal-task{padding:0;transition:background .22s var(--ease);overflow:hidden}
+.personal-task-label{position:relative;display:flex;align-items:flex-start;gap:12px;min-height:64px;padding:14px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.personal-task-label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1;touch-action:manipulation}
+.personal-task-text{display:block;flex:1;min-width:0;overflow-wrap:anywhere;transition:opacity .22s var(--ease)}
+.personal-task-title{display:block;margin:0;font-size:16px;font-weight:800;line-height:1.3}
+.personal-task-text .why{display:block;margin:5px 0 0;line-height:1.4}
+.personal-task-check{position:relative;flex:none;width:44px;height:26px;margin-top:2px;border:2px solid var(--ink);border-radius:999px;background:#e8e2d2;transition:background .22s var(--ease)}
+.personal-task-check:after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid rgba(20,20,20,.2);box-shadow:0 1px 2px #0002;transition:transform .22s var(--ease)}
+.personal-task-label input:checked~.personal-task-check{background:var(--cobalt)}
+.personal-task-label input:checked~.personal-task-check:after{transform:translateX(18px)}
+.personal-task-label:hover{background:#ffffff66}
+.personal-task:has(input:focus-visible){outline:3px solid var(--cobalt);outline-offset:2px}
+.task-grid .personal-task.is-off{background:rgba(255,255,255,.22);border-style:dashed}
+.personal-task.is-off .personal-task-text{opacity:.5}
+.personal-task.is-off .personal-task-title{text-decoration:line-through;text-decoration-color:var(--ink)}
+.score .pct.personal-pulse{animation:personalPulse .42s var(--ease)}
+.personal-risk-badge.personal-pulse{animation:personalPulse .42s var(--ease)}
+@keyframes personalPulse{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+@media(max-width:760px){
+ .kit .task-grid{grid-template-columns:minmax(0,1fr)}
+ .personal-risk{flex-direction:column;align-items:stretch;gap:12px;padding:14px 12px}
+ .personal-risk-copy h3{font-size:21px}
+ .personal-risk-status{justify-content:flex-start}
+ .personal-risk-badge{justify-content:flex-start;border-radius:18px;max-width:100%;font-size:13px;padding:7px 10px}
+ .personal-task-label{padding:13px 12px;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .personal-task,.personal-task-text,.personal-task-check,.personal-task-check:after{transition:none}
+ .score .pct.personal-pulse,.personal-risk-badge.personal-pulse{animation:none}
+}
+.task-grid .personal-task+.personal-task{margin-top:10px}
+.personal-task.is-off .personal-task-text{opacity:.62}

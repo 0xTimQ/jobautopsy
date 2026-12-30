@@ -2915,7 +2915,7 @@ document.addEventListener("click",event=>{
  if(String(value||"").trim()){const job=jaCustomJob(value);V(job,job.salary);}
 });
 
-function kt(){return[...ee].sort((a,n)=>n.exposure-a.exposure||a.title.localeCompare(n.title))}function bt(a){const n=[];for(const r of ee)for(const e of r.escapes)a&&e.track!==a||n.push({...e,from:r.title,fromId:r.id});const t=new Set;return n.filter(r=>{const e=r.title+r.track;return t.has(e)?!1:(t.add(e),!0)}).sort((r,e)=>r.risk-e.risk||e.salary-r.salary)}const $e="standardUnlocked",Ge="aja2027.standardUnlocked",ze="aja2027.proUnlocked",Ve="https://x.com/0xTimQ",o={view:"landing",job:null,salary:0,query:"",suggestOpen:!1,suggestIndex:0,modal:null,gateStep:1,verifying:!1,verifyPct:0,postUrl:"",postError:"",riskQuery:"",destTab:"none",shareUrl:"",countPct:0,awaitingPro:!1,proInline:!1,scanning:!1,stolen:null},vt=document.querySelector("#app"),X=document.createElement("canvas");X.id="plush-canvas";X.setAttribute("aria-label","Drag the office crew or tap a mascot to see the task it took");let f=null,ye=0,ke=0;function U(a){return"$"+Math.round(Number(a)||0).toLocaleString("en-US")}function St(){return localStorage.getItem($e)==="true"||localStorage.getItem(Ge)==="true"}function xe(){localStorage.setItem($e,"true"),localStorage.setItem(Ge,"true");try{localStorage.removeItem("ja_step1_ts")}catch(_){}}function Je(){return!St()||o.awaitingPro}function Xe(){return localStorage.getItem(ze)==="true"}function At(){var a;return o.salary*((((a=o.job)==null?void 0:a.exposure)||0)/100)}function J(a){var t;(t=document.querySelector(".toast"))==null||t.remove();const n=document.createElement("div");n.className="toast",n.textContent=a,document.body.appendChild(n),setTimeout(()=>n.remove(),1800)}function _e(){const a=document.querySelector("#stage-slot");a&&X.parentElement!==a&&a.appendChild(X),f==null||f.resize()}function xt(a){o.stolen=a;const n=document.querySelector("#stolen-task");!n||!a||(a.id==="you"?n.innerHTML="<b>You</b> still own the coffee, the judgment, and the final call.":o.view==="result"&&o.job?n.innerHTML=`<b>${a.name}</b> took: ${te(a.task)}`:n.innerHTML=`<b>${a.name}</b> is on the desk. Pick a job to see the task it takes.`,n.hidden=!1)}function Ae(a){cancelAnimationFrame(ye);const n=performance.now(),t=r=>{const e=Math.min(1,(r-n)/1100),i=1-Math.pow(1-e,3);o.countPct=Math.round(a*i);const m=document.querySelector("[data-count]");m&&(m.textContent=o.countPct+"%"),e<1&&(ye=requestAnimationFrame(t))};ye=requestAnimationFrame(t)}function Ze(a){const n=pe(a),t={};n.tasks.forEach(r=>{t[r.id]=r.task}),f==null||f.setTasks(t)}function V(a,n){o.job=a,o.salary=Number(n)>0?Number(n):a.salary,o.view="result",o.query=a.title,o.suggestOpen=!1,o.modal=null,o.scanning=!0,o.countPct=0,o.stolen=null,M(),Ze(a);const t=window.matchMedia("(prefers-reduced-motion: reduce)").matches;f==null||f.scan(a.exposure,()=>{var r;o.scanning=!1,Ae(a.exposure),(r=document.querySelector(".result-copy"))==null||r.classList.add("in"),nt()}),t&&(o.scanning=!1,Ae(a.exposure)),window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}function Pt(){const input=document.querySelector("#job-input");if(input)o.query=input.value;const a=Ke(o.query);if(a){V(a,a.salary);return}o.suggestOpen=true;o.jaKeyboardNav=false;o.suggestIndex=0;if(input)input.focus();be();J("Pick a popular job or type any job title");}function Ct(){return'<span class="eyes" aria-hidden="true"><i></i><i></i></span>'}function et(){return`
+function kt(){return[...ee].sort((a,n)=>n.exposure-a.exposure||a.title.localeCompare(n.title))}function bt(a){const n=[];for(const r of ee)for(const e of r.escapes)a&&e.track!==a||n.push({...e,from:r.title,fromId:r.id});const t=new Set;return n.filter(r=>{const e=r.title+r.track;return t.has(e)?!1:(t.add(e),!0)}).sort((r,e)=>r.risk-e.risk||e.salary-r.salary)}const $e="standardUnlocked",Ge="aja2027.standardUnlocked",ze="aja2027.proUnlocked",Ve="https://x.com/0xTimQ",o={view:"landing",job:null,salary:0,query:"",suggestOpen:!1,suggestIndex:0,modal:null,gateStep:1,verifying:!1,verifyPct:0,postUrl:"",postError:"",riskQuery:"",destTab:"none",shareUrl:"",countPct:0,awaitingPro:!1,proInline:!1,scanning:!1,stolen:null},vt=document.querySelector("#app"),X=document.createElement("canvas");X.id="plush-canvas";X.setAttribute("aria-label","Drag the office crew or tap a mascot to see the task it took");let f=null,ye=0,ke=0;function U(a){return"$"+Math.round(Number(a)||0).toLocaleString("en-US")}function St(){return localStorage.getItem($e)==="true"||localStorage.getItem(Ge)==="true"}function xe(){localStorage.setItem($e,"true"),localStorage.setItem(Ge,"true");try{localStorage.removeItem("ja_step1_ts")}catch(_){}}function Je(){return!St()||o.awaitingPro}function Xe(){return localStorage.getItem(ze)==="true"}function At(){var a;return o.salary*((((a=o.job)==null?void 0:a.exposure)||0)/100)}function J(a){var t;(t=document.querySelector(".toast"))==null||t.remove();const n=document.createElement("div");n.className="toast",n.textContent=a,document.body.appendChild(n),setTimeout(()=>n.remove(),1800)}function _e(){const a=document.querySelector("#stage-slot");a&&X.parentElement!==a&&a.appendChild(X),f==null||f.resize()}function xt(a){o.stolen=a;const n=document.querySelector("#stolen-task");!n||!a||(a.id==="you"?n.innerHTML="<b>You</b> still own the coffee, the judgment, and the final call.":o.view==="result"&&o.job?n.innerHTML=`<b>${a.name}</b> took: ${te(a.task)}`:n.innerHTML=`<b>${a.name}</b> is on the desk. Pick a job to see the task it takes.`,n.hidden=!1)}function Ae(a){if(o.job&&o.jaPersonal&&o.jaPersonal.job===o.job&&Object.keys(o.jaPersonal.off).length)a=jaPersonalScore(o.job);cancelAnimationFrame(ye);const n=performance.now(),t=r=>{const e=Math.min(1,(r-n)/1100),i=1-Math.pow(1-e,3);o.countPct=Math.round(a*i);const m=document.querySelector("[data-count]");m&&(m.textContent=o.countPct+"%"),e<1&&(ye=requestAnimationFrame(t))};ye=requestAnimationFrame(t)}function Ze(a){const n=pe(a),t={};n.tasks.forEach(r=>{t[r.id]=r.task}),f==null||f.setTasks(t)}function V(a,n){o.job=a,o.jaPersonal={job:a,off:Object.create(null)},o.salary=Number(n)>0?Number(n):a.salary,o.view="result",o.query=a.title,o.suggestOpen=!1,o.modal=null,o.scanning=!0,o.countPct=0,o.stolen=null,M(),Ze(a);const t=window.matchMedia("(prefers-reduced-motion: reduce)").matches;f==null||f.scan(a.exposure,()=>{var r;o.scanning=!1,Ae(a.exposure),(r=document.querySelector(".result-copy"))==null||r.classList.add("in"),nt()}),t&&(o.scanning=!1,Ae(a.exposure)),window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}function Pt(){const input=document.querySelector("#job-input");if(input)o.query=input.value;const a=Ke(o.query);if(a){V(a,a.salary);return}o.suggestOpen=true;o.jaKeyboardNav=false;o.suggestIndex=0;if(input)input.focus();be();J("Pick a popular job or type any job title");}function Ct(){return'<span class="eyes" aria-hidden="true"><i></i><i></i></span>'}function et(){return`
     <header class="topbar">
       <button class="brand" id="home-btn" style="border:0;background:transparent;padding:0">${Ct()} Job Autopsy</button>
       <div class="top-actions">
@@ -2995,6 +2995,7 @@ function kt(){return[...ee].sort((a,n)=>n.exposure-a.exposure||a.title.localeCom
         <div class="gate-meta">Step 1 of 2 · Required</div>
         <h2>Follow @0xTimQ</h2>
         <p>I drop a new free AI tool every week on X. Follow @0xTimQ to enter Job Autopsy &amp; unlock the 90-day 2027 Escape Kit.</p>
+        ${jaGateTeaser()}
         <a class="solid blue wide" id="follow-btn" href="${Ve}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Follow @0xTimQ on X ↗</a>
         ${o.verifying?`<div class="progress"><i style="width:${o.verifyPct}%"></i></div><p class="gate-meta">Verifying in 5 seconds...</p>`:""}
       </div>
@@ -3012,7 +3013,7 @@ function kt(){return[...ee].sort((a,n)=>n.exposure-a.exposure||a.title.localeCom
       <input id="post-url" placeholder="2. Paste X post link here..." value="${le(o.postUrl)}" />
       ${o.postError?`<p class="gate-meta" style="color:var(--alert)">${o.postError}</p>`:""}
       <button class="solid blue wide pro-cta" id="pro-btn">Unlock Full Kit & Enter →</button>
-      <button class="skip-link" id="skip-btn" type="button">skip, enter basic version only</button>
+      <button class="skip-link" id="skip-btn" type="button">Continue to free results →</button>
     </div>
   `}function qt(){return Je()?`
     <div class="entry-gate" id="entry-gate">
@@ -3030,14 +3031,15 @@ function kt(){return[...ee].sort((a,n)=>n.exposure-a.exposure||a.title.localeCom
       ${n?'<div class="gold-stamp">AI-PROOF 2027</div>':""}
       <section>
         <h2>Task-by-task autopsy</h2>
+        ${jaPersonalHeader(a)}
         <div class="task-grid">
           <div>
             <h3>Already going to AI</h3>
-            ${a.ai.map(t=>`<article class="card"><h3 class="dead">${t[0]}</h3><p class="why">${t[1]}</p></article>`).join("")}
+            ${a.ai.map((t,i)=>jaPersonalTask(a,"ai",t,i)).join("")}
           </div>
           <div>
             <h3>Still needs you</h3>
-            ${a.human.map(t=>`<article class="card"><h3>${t[0]}</h3><p class="why">${t[1]}</p></article>`).join("")}
+            ${a.human.map((t,i)=>jaPersonalTask(a,"human",t,i)).join("")}
           </div>
         </div>
       </section>
@@ -3119,7 +3121,7 @@ function kt(){return[...ee].sort((a,n)=>n.exposure-a.exposure||a.title.localeCom
       </section>
     </div>
   `}function Ft(){const a=o.job;return`
-    <div class="shell${String(a.id).startsWith('custom-')?' custom-result-shell':''}">">
+    <div class="shell${String(a.id).startsWith('custom-')?' custom-result-shell':''}">
       ${et()}
       <section class="result-head">
         <div class="result-stage" id="stage-slot">
@@ -3130,7 +3132,7 @@ function kt(){return[...ee].sort((a,n)=>n.exposure-a.exposure||a.title.localeCom
         <div class="score result-copy ${o.scanning?"":"in"}">
           <p class="job-name">${a.title}</p>
           <div class="pct" data-count>${o.countPct}%</div>
-          <p><em>${U(At())}</em> of ${U(o.salary)} salary at risk</p>
+          <p><em data-personal-salary>${U(o.salary*jaPersonalScore(a)/100)}</em> of ${U(o.salary)} salary at risk</p>
           <label class="salary-edit">Salary <input id="salary" type="number" min="0" step="100" value="${o.salary}" /></label>
           <div class="actions">
             <button class="solid blue" id="unlock-btn">Jump to Escape Kit</button>
@@ -3203,7 +3205,7 @@ function kt(){return[...ee].sort((a,n)=>n.exposure-a.exposure||a.title.localeCom
    if(choice){const job=Z(choice.id);if(job){V(job,job.salary);return;}}
    Pt();
  }
-}),document.querySelectorAll("[data-pick]").forEach(d=>{d.addEventListener("click",()=>V(Z(d.dataset.pick),Z(d.dataset.pick).salary))}),document.querySelectorAll("[data-chip]").forEach(d=>{d.addEventListener("click",()=>{const C=Ke(d.dataset.chip);V(C,C.salary)})}),document.querySelectorAll("[data-open]").forEach(d=>{d.addEventListener("click",()=>{o.modal=d.dataset.open,M()})}),document.querySelectorAll("[data-close]").forEach(d=>d.addEventListener("click",()=>{o.modal=null,M()})),(t=document.querySelector("[data-close-backdrop]"))==null||t.addEventListener("click",d=>{d.target.hasAttribute("data-close-backdrop")&&(o.modal=null,M())}),(r=document.querySelector("#risk-search"))==null||r.addEventListener("input",d=>{var C;o.riskQuery=d.target.value,M(),(C=document.querySelector("#risk-search"))==null||C.focus()}),document.querySelectorAll("[data-tab]").forEach(d=>{d.addEventListener("click",()=>{o.destTab=d.dataset.tab,M()})}),document.querySelectorAll("[data-escape]").forEach(d=>{d.addEventListener("click",()=>{o.inspectRole=o.job.escapes.find(C=>C.title===d.dataset.escape),o.modal="role",M()})}),document.querySelectorAll("[data-escape-job]").forEach(d=>{d.addEventListener("click",()=>V(Z(d.dataset.escapeJob),Z(d.dataset.escapeJob).salary))}),document.querySelectorAll("[data-mascot]").forEach(d=>{d.addEventListener("click",()=>f==null?void 0:f.inspectId(d.dataset.mascot))}),document.querySelectorAll("[data-rotate]").forEach(d=>{d.addEventListener("click",()=>{f==null||f.rotate(Number(d.dataset.rotate)||1),setTimeout(nt,700)})}),(e=document.querySelector("#home-btn"))==null||e.addEventListener("click",Qe),(i=document.querySelector("#back-home"))==null||i.addEventListener("click",Qe),(m=document.querySelector("#replay-btn"))==null||m.addEventListener("click",()=>{o.scanning=!0,o.countPct=0,f==null||f.replay(o.job.exposure,()=>{o.scanning=!1,Ae(o.job.exposure)})}),(y=document.querySelector("#salary"))==null||y.addEventListener("change",d=>{o.salary=Number(d.target.value)||o.job.salary,M()}),(b=document.querySelector("#unlock-btn"))==null||b.addEventListener("click",()=>{var d;(d=document.querySelector("#escape-kit"))==null||d.scrollIntoView({behavior:"smooth",block:"start"})}),(S=document.querySelector("#kit-nav"))==null||S.addEventListener("click",()=>{if(!o.job){J("Pick a job first");return}o.view!=="result"&&V(o.job,o.salary),setTimeout(()=>{var d;return(d=document.querySelector("#escape-kit"))==null?void 0:d.scrollIntoView({behavior:"smooth"})},50)}),(g=document.querySelector("#share-btn"))==null||g.addEventListener("click",Ut),(P=document.querySelector("#follow-btn"))==null||P.addEventListener("click",Yt),(D=document.querySelector("#pro-btn"))==null||D.addEventListener("click",Qt),(k=document.querySelector("#skip-btn"))==null||k.addEventListener("click",()=>{xe(),o.awaitingPro=!1,o.proInline=!1,M()}),(L=document.querySelector("#open-pro"))==null||L.addEventListener("click",()=>{var d;o.proInline=!0,M(),(d=document.querySelector("#post-url"))==null||d.focus()}),(H=document.querySelector("#post-url"))==null||H.addEventListener("input",d=>{o.postUrl=d.target.value}),document.querySelectorAll("[data-copy]").forEach(d=>{d.addEventListener("click",async()=>{await navigator.clipboard.writeText(o.job.prompts[Number(d.dataset.copy)].body),J("Prompt copied")})}),(Y=document.querySelector("#copy-claude"))==null||Y.addEventListener("click",async()=>{await navigator.clipboard.writeText(o.job.claudeMd),J("CLAUDE.md copied")}),(G=document.querySelector("#download-claude"))==null||G.addEventListener("click",()=>{const d=new Blob([o.job.claudeMd],{type:"text/markdown"}),C=document.createElement("a");C.href=URL.createObjectURL(d),C.download=`${o.job.id}-CLAUDE.md`,C.click()}),(z=document.querySelector("#copy-open-x"))==null||z.addEventListener("click",Ht),(de=document.querySelector("#download-png"))==null||de.addEventListener("click",()=>{const d=document.createElement("a");d.href=o.shareUrl,d.download=`${o.job.id}-job-autopsy.png`,d.click()})}function nt(){const a=document.querySelector("#mascot-keys");if(!a||!f)return;const n=f.getLineup(),t={claude:"Claude",astra:"ChatGPT",gemini:"Gemini",grok:"Grok",deepseek:"DeepSeek",perplexity:"Perplexity",mistral:"Mistral"};a.querySelectorAll("[data-mascot]").forEach((r,e)=>{n[e]&&(r.dataset.mascot=n[e],r.textContent=t[n[e]])})}function Qe(){o.view="landing",o.scanning=!1,o.stolen=null,f==null||f.reset(),M()}async function Ut(){const a=pe(o.job),n=await ft(o.job,o.salary,Xe(),a);o.shareCanvas=n,o.shareUrl=n.toDataURL("image/png"),o.modal="share",M()}function Yt(){if(o.verifying)return;try{localStorage.setItem("ja_step1_ts",String(Date.now()))}catch(_){}o.verifying=!0,o.verifyPct=0,M();const a=Date.now();let finished=!1;const done=()=>{if(finished)return;finished=!0;clearInterval(ke);document.removeEventListener("visibilitychange",onBack);window.removeEventListener("focus",onBack);window.removeEventListener("pageshow",onBack);o.verifying=!1;o.gateStep=2;o.awaitingPro=!0;M()};const tick=()=>{const n=Math.min(100,(Date.now()-a)/5e3*100);o.verifyPct=n;const t=document.querySelector(".progress > i");t&&(t.style.width=n+"%");if(n>=100)done()};clearInterval(ke);ke=setInterval(tick,80);const onBack=()=>{if(document.visibilityState==="visible"&&Date.now()-a>=3500){document.removeEventListener("visibilitychange",onBack);window.removeEventListener("focus",onBack);done()}};document.addEventListener("visibilitychange",onBack);window.addEventListener("focus",onBack);window.addEventListener("pageshow",onBack)}function Nt(a){return/^(https?:\/\/)?(www\.|mobile\.)?(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/i.test(a.trim())}function Qt(){var n;const a=((n=document.querySelector("#post-url"))==null?void 0:n.value)||o.postUrl;if(o.postUrl=a,!Nt(a)){o.postError="Paste a valid x.com or twitter.com post link.",M();return}xe(),localStorage.setItem(ze,"true"),o.postError="",o.awaitingPro=!1,o.proInline=!1,M(),J("Pro kit unlocked")}async function Ht(){try{const n=await new Promise(t=>o.shareCanvas.toBlob(t,"image/png"));navigator.clipboard&&window.ClipboardItem&&(await navigator.clipboard.write([new ClipboardItem({"image/png":n})]),J("Share card copied"))}catch{J("Image copy blocked — use Download PNG")}const a=encodeURIComponent(yt(o.job,o.salary,pe(o.job)));window.open(`https://twitter.com/intent/tweet?text=${a}`,"_blank","noopener")}f=ut(X,{onInspect:xt});window.__jobAutopsy={inspect:a=>f.inspectId(a),rotate:(a=1)=>f.rotate(a),lineup:()=>f.getLineup(),ready:f.ready};M();f.ready.then(()=>_e());
+}),document.querySelectorAll("[data-pick]").forEach(d=>{d.addEventListener("click",()=>V(Z(d.dataset.pick),Z(d.dataset.pick).salary))}),document.querySelectorAll("[data-chip]").forEach(d=>{d.addEventListener("click",()=>{const C=Ke(d.dataset.chip);V(C,C.salary)})}),document.querySelectorAll("[data-open]").forEach(d=>{d.addEventListener("click",()=>{o.modal=d.dataset.open,M()})}),document.querySelectorAll("[data-close]").forEach(d=>d.addEventListener("click",()=>{o.modal=null,M()})),(t=document.querySelector("[data-close-backdrop]"))==null||t.addEventListener("click",d=>{d.target.hasAttribute("data-close-backdrop")&&(o.modal=null,M())}),(r=document.querySelector("#risk-search"))==null||r.addEventListener("input",d=>{var C;o.riskQuery=d.target.value,M(),(C=document.querySelector("#risk-search"))==null||C.focus()}),document.querySelectorAll("[data-tab]").forEach(d=>{d.addEventListener("click",()=>{o.destTab=d.dataset.tab,M()})}),document.querySelectorAll("[data-escape]").forEach(d=>{d.addEventListener("click",()=>{o.inspectRole=o.job.escapes.find(C=>C.title===d.dataset.escape),o.modal="role",M()})}),document.querySelectorAll("[data-escape-job]").forEach(d=>{d.addEventListener("click",()=>V(Z(d.dataset.escapeJob),Z(d.dataset.escapeJob).salary))}),document.querySelectorAll("[data-mascot]").forEach(d=>{d.addEventListener("click",()=>f==null?void 0:f.inspectId(d.dataset.mascot))}),document.querySelectorAll("[data-rotate]").forEach(d=>{d.addEventListener("click",()=>{f==null||f.rotate(Number(d.dataset.rotate)||1),setTimeout(nt,700)})}),(e=document.querySelector("#home-btn"))==null||e.addEventListener("click",Qe),(i=document.querySelector("#back-home"))==null||i.addEventListener("click",Qe),(m=document.querySelector("#replay-btn"))==null||m.addEventListener("click",()=>{o.scanning=!0,o.countPct=0,f==null||f.replay(jaPersonalScore(o.job),()=>{o.scanning=!1,Ae(jaPersonalScore(o.job))})}),(y=document.querySelector("#salary"))==null||y.addEventListener("change",d=>{o.salary=Number(d.target.value)||o.job.salary,M()}),(b=document.querySelector("#unlock-btn"))==null||b.addEventListener("click",()=>{var d;(d=document.querySelector("#escape-kit"))==null||d.scrollIntoView({behavior:"smooth",block:"start"})}),(S=document.querySelector("#kit-nav"))==null||S.addEventListener("click",()=>{if(!o.job){J("Pick a job first");return}o.view!=="result"&&V(o.job,o.salary),setTimeout(()=>{var d;return(d=document.querySelector("#escape-kit"))==null?void 0:d.scrollIntoView({behavior:"smooth"})},50)}),(g=document.querySelector("#share-btn"))==null||g.addEventListener("click",Ut),(P=document.querySelector("#follow-btn"))==null||P.addEventListener("click",Yt),(D=document.querySelector("#pro-btn"))==null||D.addEventListener("click",Qt),(k=document.querySelector("#skip-btn"))==null||k.addEventListener("click",()=>{xe(),o.awaitingPro=!1,o.proInline=!1,M()}),(L=document.querySelector("#open-pro"))==null||L.addEventListener("click",()=>{var d;o.proInline=!0,M(),(d=document.querySelector("#post-url"))==null||d.focus()}),(H=document.querySelector("#post-url"))==null||H.addEventListener("input",d=>{o.postUrl=d.target.value}),document.querySelectorAll("[data-copy]").forEach(d=>{d.addEventListener("click",async()=>{await navigator.clipboard.writeText(o.job.prompts[Number(d.dataset.copy)].body),J("Prompt copied")})}),(Y=document.querySelector("#copy-claude"))==null||Y.addEventListener("click",async()=>{await navigator.clipboard.writeText(o.job.claudeMd),J("CLAUDE.md copied")}),(G=document.querySelector("#download-claude"))==null||G.addEventListener("click",()=>{const d=new Blob([o.job.claudeMd],{type:"text/markdown"}),C=document.createElement("a");C.href=URL.createObjectURL(d),C.download=`${o.job.id}-CLAUDE.md`,C.click()}),(z=document.querySelector("#copy-open-x"))==null||z.addEventListener("click",Ht),(de=document.querySelector("#download-png"))==null||de.addEventListener("click",()=>{const d=document.createElement("a");d.href=o.shareUrl,d.download=`${o.job.id}-job-autopsy.png`,d.click()})}function nt(){const a=document.querySelector("#mascot-keys");if(!a||!f)return;const n=f.getLineup(),t={claude:"Claude",astra:"ChatGPT",gemini:"Gemini",grok:"Grok",deepseek:"DeepSeek",perplexity:"Perplexity",mistral:"Mistral"};a.querySelectorAll("[data-mascot]").forEach((r,e)=>{n[e]&&(r.dataset.mascot=n[e],r.textContent=t[n[e]])})}function Qe(){o.view="landing",o.scanning=!1,o.stolen=null,f==null||f.reset(),M()}async function Ut(){const a=pe(o.job),n=await ft(o.job,o.salary,Xe(),a);o.shareCanvas=n,o.shareUrl=n.toDataURL("image/png"),o.modal="share",M()}function Yt(){if(o.verifying)return;try{localStorage.setItem("ja_step1_ts",String(Date.now()))}catch(_){}o.verifying=!0,o.verifyPct=0,M();const a=Date.now();let finished=!1;const done=()=>{if(finished)return;finished=!0;clearInterval(ke);document.removeEventListener("visibilitychange",onBack);window.removeEventListener("focus",onBack);window.removeEventListener("pageshow",onBack);o.verifying=!1;o.gateStep=2;o.awaitingPro=!0;M()};const tick=()=>{const n=Math.min(100,(Date.now()-a)/5e3*100);o.verifyPct=n;const t=document.querySelector(".progress > i");t&&(t.style.width=n+"%");if(n>=100)done()};clearInterval(ke);ke=setInterval(tick,80);const onBack=()=>{if(document.visibilityState==="visible"&&Date.now()-a>=3500){document.removeEventListener("visibilitychange",onBack);window.removeEventListener("focus",onBack);done()}};document.addEventListener("visibilitychange",onBack);window.addEventListener("focus",onBack);window.addEventListener("pageshow",onBack)}function Nt(a){return/^(https?:\/\/)?(www\.|mobile\.)?(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/i.test(a.trim())}function Qt(){var n;const a=((n=document.querySelector("#post-url"))==null?void 0:n.value)||o.postUrl;if(o.postUrl=a,!Nt(a)){o.postError="Paste a valid x.com or twitter.com post link.",M();return}xe(),localStorage.setItem(ze,"true"),o.postError="",o.awaitingPro=!1,o.proInline=!1,M(),J("Pro kit unlocked")}async function Ht(){try{const n=await new Promise(t=>o.shareCanvas.toBlob(t,"image/png"));navigator.clipboard&&window.ClipboardItem&&(await navigator.clipboard.write([new ClipboardItem({"image/png":n})]),J("Share card copied"))}catch{J("Image copy blocked — use Download PNG")}const a=encodeURIComponent(yt(o.job,o.salary,pe(o.job)));window.open(`https://twitter.com/intent/tweet?text=${a}`,"_blank","noopener")}f=ut(X,{onInspect:xt});window.__jobAutopsy={inspect:a=>f.inspectId(a),rotate:(a=1)=>f.rotate(a),lineup:()=>f.getLineup(),ready:f.ready};M();f.ready.then(()=>_e());
 
 function jaSurvivalPrompts(job){
   const analysis=pe(job);
@@ -3548,4 +3550,96 @@ document.addEventListener("click",async event=>{
     if(status&&!pack.querySelector(".survival-manual"))status.textContent="";
     jaSurvivalTimers.delete(button);
   },1800));
+});
+
+function jaGateTeaser(){
+ const items=[["accountant","Accountant"],["software-engineer","Software Engineer"],["graphic-designer","Designer"]];
+ return '<div class="gate-teaser" aria-label="Preview of AI job risk scores"><div class="gate-teaser-pills">'+
+ items.map(item=>{
+   const job=ee.find(j=>j.id===item[0]);
+   return job?'<span class="gate-teaser-pill">'+te(item[1])+' <span aria-hidden="true">·</span> <b class="'+(job.exposure>=75?"high":"medium")+'">'+job.exposure+'%</b></span>':'';
+ }).join("")+
+ '</div><div class="gate-teaser-line">'+ee.length+'+ jobs · any custom role · 5 AI survival prompts</div></div>';
+}
+function jaPersonal(job){
+ if(!o.jaPersonal||o.jaPersonal.job!==job)o.jaPersonal={job:job,off:Object.create(null)};
+ return o.jaPersonal;
+}
+function jaPersonalScore(job){
+ const state=jaPersonal(job);
+ if(!Object.keys(state.off).length)return job.exposure;
+ let ai=0,human=0;
+ job.ai.forEach((t,i)=>{if(!state.off["ai-"+i])ai++;});
+ job.human.forEach((t,i)=>{if(!state.off["human-"+i])human++;});
+ if(ai===0&&human===0)return job.exposure;
+ const base=Math.max(0,Math.min(100,Number(job.exposure)||0));
+ const aiWeight=base*(job.ai.length?ai/job.ai.length:0);
+ const humanWeight=(100-base)*(job.human.length?human/job.human.length:0);
+ if(aiWeight+humanWeight===0)return job.exposure;
+ return Math.max(5,Math.min(95,Math.round(100*aiWeight/(aiWeight+humanWeight))));
+}
+function jaPersonalDelta(job){
+ const state=jaPersonal(job),count=Object.keys(state.off).length;
+ if(!count)return "";
+ if(count===job.ai.length+job.human.length)return '<span>Select a task</span>';
+ const d=jaPersonalScore(job)-job.exposure;
+ if(d<0)return '<span class="safer">'+d+'% safer</span>';
+ if(d>0)return '<span class="higher">+'+d+'% higher</span>';
+ return '<span>Same as average</span>';
+}
+function jaPersonalHeader(job){
+ const changed=Object.keys(jaPersonal(job).off).length>0;
+ return '<div class="personal-risk" id="personal-risk">'+
+ '<div class="personal-risk-copy"><h3>Customize for your actual day</h3><p>Tap tasks you don\'t do to recalculate your personal risk</p></div>'+
+ '<div class="personal-risk-status"><div class="personal-risk-badge" aria-live="polite" aria-atomic="true">'+
+ '<span>Your personal score: <strong data-personal-score>'+jaPersonalScore(job)+'%</strong></span>'+
+ '<span class="personal-risk-delta" data-personal-delta>'+jaPersonalDelta(job)+'</span></div>'+
+ '<button type="button" class="personal-risk-reset" data-personal-reset'+(changed?'':' hidden')+'>Reset</button></div>'+
+ '</div>';
+}
+function jaPersonalTask(job,type,t,i){
+ const key=type+"-"+i,off=!!jaPersonal(job).off[key];
+ return '<article class="card personal-task'+(off?" is-off":"")+'"><label class="personal-task-label">'+
+ '<input type="checkbox" data-personal-task="'+key+'"'+(off?'':' checked')+'>'+
+ '<span class="personal-task-text"><span class="personal-task-title'+(type==="ai"?" dead":"")+'">'+te(t[0])+'</span>'+
+ '<span class="why">'+te(t[1])+'</span></span>'+
+ '<span class="personal-task-check" aria-hidden="true"></span></label></article>';
+}
+function jaPersonalUpdate(){
+ const job=o.job;
+ if(!job)return;
+ const state=jaPersonal(job),score=jaPersonalScore(job);
+ cancelAnimationFrame(ye);
+ o.countPct=score;
+ document.querySelectorAll("[data-personal-task]").forEach(input=>{
+   const off=!!state.off[input.getAttribute("data-personal-task")];
+   input.checked=!off;
+   input.closest(".personal-task").classList.toggle("is-off",off);
+ });
+ document.querySelectorAll("[data-personal-score],[data-count]").forEach(el=>el.textContent=score+"%");
+ const delta=document.querySelector("[data-personal-delta]");
+ if(delta)delta.innerHTML=jaPersonalDelta(job);
+ const reset=document.querySelector("[data-personal-reset]");
+ if(reset)reset.hidden=Object.keys(state.off).length===0;
+ const salary=document.querySelector("[data-personal-salary]");
+ if(salary)salary.textContent=U(o.salary*score/100);
+ [document.querySelector("[data-count]"),document.querySelector(".personal-risk-badge")].forEach(el=>{
+   if(!el)return;
+   el.classList.remove("personal-pulse");
+   void el.offsetWidth;
+   el.classList.add("personal-pulse");
+ });
+}
+document.addEventListener("change",event=>{
+ const input=event.target&&event.target.closest?event.target.closest("[data-personal-task]"):null;
+ if(!input||!o.job)return;
+ const state=jaPersonal(o.job),key=input.getAttribute("data-personal-task");
+ if(input.checked)delete state.off[key];else state.off[key]=true;
+ jaPersonalUpdate();
+});
+document.addEventListener("click",event=>{
+ const button=event.target&&event.target.closest?event.target.closest("[data-personal-reset]"):null;
+ if(!button||!o.job)return;
+ o.jaPersonal={job:o.job,off:Object.create(null)};
+ jaPersonalUpdate();
 });
