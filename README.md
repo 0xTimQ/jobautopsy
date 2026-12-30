@@ -5,7 +5,7 @@ Enter any job title and watch 7 AI models fight over your daily tasks.
 **Live:** [jobautopsy.work](https://jobautopsy.work) · **Built by:** [@0xTimQ](https://x.com/0xTimQ)
 
 <p align="center">
-  <img src="./assets/crew.webp" alt="Job Autopsy AI crew" width="760" />
+  <img src="./assets/banner.png" alt="Job Autopsy AI crew" width="760" />
 </p>
 
 ## What it does
