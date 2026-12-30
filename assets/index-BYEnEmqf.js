@@ -2921,11 +2921,11 @@ function kt(){return[...ee].sort((a,n)=>n.exposure-a.exposure||a.title.localeCom
       <div class="top-actions">
         <button class="nav-link" data-open="risk">Highest risk</button>
         <button class="nav-link" data-open="safe">Safest jobs</button>
-        <button class="ca-pill" type="button" data-copy-ca="jobfcYevYwiM7v8KRbDEzBexR3BDEdAvUHXH87ivJXZ" title="Copy CA"><span class="ca-tag">CA</span><span class="ca-addr">jobfcY...vJXZ</span><span class="ca-act">Copy</span></button>
+        <a class="ca-pill" href="https://pump.fun/coin/jobfcYevYwiM7v8KRbDEzBexR3BDEdAvUHXH87ivJXZ" target="_blank" rel="noopener noreferrer" style="text-decoration:none" title="Open on pump.fun"><span class="ca-tag">CA</span><span class="ca-addr">jobfcY...vJXZ</span><span class="ca-act">pump.fun ↗</span></a>
         <button class="pill-black" id="kit-nav">2027 Escape Kit ↗</button>
       </div>
     </header>
-  `}function Mt(){return'<p class="footer landing-footer">jobautopsy.work • by @0xTimQ • <button class="ca-inline" type="button" data-copy-ca="jobfcYevYwiM7v8KRbDEzBexR3BDEdAvUHXH87ivJXZ">CA: jobfcYevYwiM7v8KRbDEzBexR3BDEdAvUHXH87ivJXZ (Copy)</button></p>'}function Tt(){return`
+  `}function Mt(){return'<p class="footer landing-footer">jobautopsy.work • by @0xTimQ • <a class="ca-inline" href="https://pump.fun/coin/jobfcYevYwiM7v8KRbDEzBexR3BDEdAvUHXH87ivJXZ" target="_blank" rel="noopener noreferrer">CA: jobfcYevYwiM7v8KRbDEzBexR3BDEdAvUHXH87ivJXZ ↗</a></p>'}function Tt(){return`
     <div class="footer">
       jobautopsy.work • next free AI tool drops this week on @0xTimQ
       <div class="sponsor-slots">
