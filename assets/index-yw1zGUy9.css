@@ -11,3 +11,7 @@
 .skip-link{display:block;width:100%;margin-top:10px;padding:6px 0;background:transparent !important;border:none !important;box-shadow:none !important;color:rgba(27,29,36,.48) !important;font-size:12px !important;font-weight:500 !important;text-decoration:underline;cursor:pointer;text-align:center;opacity:0;animation:skipReveal .45s ease 2.2s forwards}
 .skip-link:hover{color:rgba(27,29,36,.8) !important}
 @keyframes skipReveal{from{opacity:0}to{opacity:1}}
+
+/* follow-btn-anchor-fix */
+#follow-btn{display:block !important;width:100% !important;box-sizing:border-box !important;padding:15px 18px !important;margin-top:14px !important;border-radius:14px !important;background:#1144FF !important;color:#FFFFFF !important;font-family:inherit !important;font-size:16px !important;font-weight:800 !important;line-height:1.25 !important;text-align:center !important;text-decoration:none !important;border:2px solid #111318 !important;box-shadow:0 4px 0 #111318 !important;cursor:pointer !important;visibility:visible !important;opacity:1 !important}
+#follow-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #111318 !important}
