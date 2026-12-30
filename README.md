@@ -2,7 +2,7 @@
 
 Enter any job title and watch 7 AI models fight over your daily tasks.
 
-**Live:** [jobautopsy.work](https://jobautopsy.work) · **Built by:** [@0xTimQ](https://x.com/0xTimQ) · **CA:** [jobfcYevYwiM7v8KRbDEzBexR3BDEdAvUHXH87ivJXZ](https://pump.fun/coin/jobfcYevYwiM7v8KRbDEzBexR3BDEdAvUHXH87ivJXZ)
+**Live:** [jobautopsy.work](https://jobautopsy.work) · **Built by:** [@0xTimQ](https://x.com/0xTimQ)
 
 <p align="center">
   <img src="./assets/banner-v2.png" alt="Job Autopsy AI crew" width="760" />
