@@ -181,3 +181,16 @@
     max-height: 72px;
   }
 }
+
+/* button-polish-v7 */
+.free-pill-meta{display:inline-block;margin-left:6px;padding:3px 9px;border-radius:999px;background:#16a34a;color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em;border:1.5px solid #111318;box-shadow:0 2px 0 #111318;vertical-align:middle}
+.pro-perks{list-style:none;margin:10px 0 12px;padding:11px 13px;border-radius:16px;background:#FFF9DB;border:2px solid #111318;box-shadow:0 3px 0 rgba(17,19,24,.12);display:grid;gap:7px;text-align:left;font-size:13px;line-height:1.35}
+.pro-perks li{display:flex;align-items:flex-start;gap:8px;color:#111318}
+.pro-perks li span{flex:0 0 auto;font-size:14px;line-height:1.25}
+.open-post-btn{display:flex !important;align-items:center;justify-content:center;gap:6px;width:100% !important;box-sizing:border-box !important;padding:12px 14px !important;margin:0 0 9px !important;border-radius:14px !important;background:#111318 !important;color:#FFFFFF !important;font-size:13.5px !important;font-weight:800 !important;text-decoration:none !important;border:2px solid #111318 !important;box-shadow:0 4px 0 rgba(17,19,24,.28) !important;transition:transform .1s ease,box-shadow .1s ease !important}
+.open-post-btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(17,19,24,.28) !important}
+.gate-panel input#post-url{width:100% !important;box-sizing:border-box !important;padding:13px 14px !important;margin:0 0 10px !important;border-radius:14px !important;border:2px solid #111318 !important;background:#FFFFFF !important;font-size:16px !important;font-weight:600 !important;color:#111318 !important;outline:none !important;transition:box-shadow .15s ease,border-color .15s ease !important}
+.gate-panel input#post-url:focus{border-color:#1144FF !important;box-shadow:0 0 0 3px rgba(17,68,255,.18) !important}
+#pro-btn.pro-cta{display:block !important;width:100% !important;box-sizing:border-box !important;padding:14px 16px !important;border-radius:14px !important;background:linear-gradient(180deg,#2557FF 0%,#1144FF 100%) !important;color:#FFFFFF !important;font-size:15.5px !important;font-weight:800 !important;border:2px solid #111318 !important;box-shadow:0 4px 0 #111318 !important;cursor:pointer !important;transition:transform .1s ease,box-shadow .1s ease !important}
+#pro-btn.pro-cta:active{transform:translateY(2px);box-shadow:0 2px 0 #111318 !important}
+#follow-btn{background:linear-gradient(180deg,#2557FF 0%,#1144FF 100%) !important;letter-spacing:-.01em}
