@@ -485,3 +485,13 @@
 }
 .task-grid .personal-task+.personal-task{margin-top:10px}
 .personal-task.is-off .personal-task-text{opacity:.62}
+
+.ca-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1.5px solid #1a1613;background:#fffdf6;color:#1a1613;font-family:var(--font-body,Nunito,sans-serif);font-size:12px;font-weight:800;cursor:pointer;transition:transform .12s ease,background .15s ease;white-space:nowrap}
+.ca-pill:hover{transform:translateY(-1px);background:#fff5c4}
+.ca-pill .ca-tag{background:#1652f0;color:#fff;padding:1px 6px;border-radius:999px;font-size:10px;letter-spacing:.4px}
+.ca-pill .ca-addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px}
+.ca-pill .ca-act{color:#1652f0;font-weight:800}
+.ca-pill.is-copied{background:#e7f9ee;border-color:#15803d}
+.ca-pill.is-copied .ca-act{color:#15803d}
+.ca-inline{background:none;border:none;padding:0;color:inherit;font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;text-decoration:underline;cursor:pointer;word-break:break-all}
+@media (max-width:640px){.ca-pill{padding:5px 8px;font-size:11px}.ca-pill .ca-addr{display:none}}

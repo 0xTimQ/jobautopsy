@@ -2921,10 +2921,11 @@ function kt(){return[...ee].sort((a,n)=>n.exposure-a.exposure||a.title.localeCom
       <div class="top-actions">
         <button class="nav-link" data-open="risk">Highest risk</button>
         <button class="nav-link" data-open="safe">Safest jobs</button>
+        <button class="ca-pill" type="button" data-copy-ca="jobfcYevYwiM7v8KRbDEzBexR3BDEdAvUHXH87ivJXZ" title="Copy CA"><span class="ca-tag">CA</span><span class="ca-addr">jobfcY...vJXZ</span><span class="ca-act">Copy</span></button>
         <button class="pill-black" id="kit-nav">2027 Escape Kit ↗</button>
       </div>
     </header>
-  `}function Mt(){return'<p class="footer landing-footer">jobautopsy.work • by @0xTimQ</p>'}function Tt(){return`
+  `}function Mt(){return'<p class="footer landing-footer">jobautopsy.work • by @0xTimQ • <button class="ca-inline" type="button" data-copy-ca="jobfcYevYwiM7v8KRbDEzBexR3BDEdAvUHXH87ivJXZ">CA: jobfcYevYwiM7v8KRbDEzBexR3BDEdAvUHXH87ivJXZ (Copy)</button></p>'}function Tt(){return`
     <div class="footer">
       jobautopsy.work • next free AI tool drops this week on @0xTimQ
       <div class="sponsor-slots">
@@ -3643,3 +3644,24 @@ document.addEventListener("click",event=>{
  o.jaPersonal={job:o.job,off:Object.create(null)};
  jaPersonalUpdate();
 });
+
+;(function(){
+  if(window.__jaCaBound)return;window.__jaCaBound=true;
+  document.addEventListener("click",function(e){
+    var btn=e.target&&e.target.closest&&e.target.closest("[data-copy-ca]");
+    if(!btn)return;
+    var ca=btn.getAttribute("data-copy-ca")||"jobfcYevYwiM7v8KRbDEzBexR3BDEdAvUHXH87ivJXZ";
+    var done=function(){
+      var act=btn.querySelector(".ca-act");
+      if(act){var prev=act.textContent;act.textContent="Copied ✓";btn.classList.add("is-copied");setTimeout(function(){act.textContent=prev;btn.classList.remove("is-copied");},1600);}
+      else{var p=btn.textContent;btn.textContent="CA Copied ✓";setTimeout(function(){btn.textContent=p;},1600);}
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(ca).then(done).catch(function(){
+        var ta=document.createElement("textarea");ta.value=ca;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(_){}document.body.removeChild(ta);done();
+      });
+    }else{
+      var ta=document.createElement("textarea");ta.value=ca;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(_){}document.body.removeChild(ta);done();
+    }
+  });
+})();
