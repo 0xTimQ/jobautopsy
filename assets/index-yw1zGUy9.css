@@ -194,3 +194,24 @@
 #pro-btn.pro-cta{display:block !important;width:100% !important;box-sizing:border-box !important;padding:14px 16px !important;border-radius:14px !important;background:linear-gradient(180deg,#2557FF 0%,#1144FF 100%) !important;color:#FFFFFF !important;font-size:15.5px !important;font-weight:800 !important;border:2px solid #111318 !important;box-shadow:0 4px 0 #111318 !important;cursor:pointer !important;transition:transform .1s ease,box-shadow .1s ease !important}
 #pro-btn.pro-cta:active{transform:translateY(2px);box-shadow:0 2px 0 #111318 !important}
 #follow-btn{background:linear-gradient(180deg,#2557FF 0%,#1144FF 100%) !important;letter-spacing:-.01em}
+
+/* native-pill-v8 */
+.gate-prog-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:6px;letter-spacing:.01em}
+.gate-prog-row b{color:var(--cobalt);font-weight:900}
+.gate-prog-track{height:6px;border-radius:999px;background:rgba(20,20,20,.08);overflow:hidden;margin-bottom:12px}
+.gate-prog-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#1144ff,#4c74ff)}
+#follow-btn{display:flex !important;align-items:center;justify-content:center;width:100% !important;box-sizing:border-box !important;padding:15px 22px !important;margin-top:14px !important;border-radius:999px !important;background:var(--cobalt) !important;color:#fff !important;font-family:var(--display) !important;font-size:16.5px !important;font-weight:700 !important;letter-spacing:-.01em !important;border:0 !important;box-shadow:0 10px 24px rgba(17,68,255,.28) !important;transition:transform .22s var(--ease),box-shadow .22s var(--ease),background .22s var(--ease) !important}
+#follow-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(17,68,255,.34) !important}
+#follow-btn:active{transform:translateY(0) scale(.985) !important;box-shadow:0 6px 14px rgba(17,68,255,.22) !important}
+.pro-perks{list-style:none;margin:10px 0 12px !important;padding:11px 14px !important;border-radius:18px !important;background:#fff9e0 !important;border:1.5px solid rgba(20,20,20,.1) !important;box-shadow:none !important;display:grid;gap:6px;text-align:left;font-size:13px;line-height:1.35}
+.pro-perks li{display:flex;align-items:flex-start;gap:8px;color:var(--ink)}
+.pro-perks li span{flex:0 0 auto;color:var(--cobalt);font-weight:900;font-size:13px;line-height:1.35}
+.open-post-btn{display:flex !important;align-items:center;justify-content:center;gap:6px;width:100% !important;box-sizing:border-box !important;padding:12px 18px !important;margin:0 0 9px !important;border-radius:999px !important;background:var(--ink) !important;color:var(--butter) !important;font-family:var(--display) !important;font-size:13.5px !important;font-weight:700 !important;text-decoration:none !important;border:0 !important;box-shadow:0 6px 16px rgba(20,20,20,.16) !important;transition:transform .22s var(--ease),opacity .22s var(--ease) !important}
+.open-post-btn:hover{transform:translateY(-1px);opacity:.94}
+.open-post-btn:active{transform:scale(.985) !important}
+.gate-panel input#post-url{width:100% !important;box-sizing:border-box !important;padding:13px 18px !important;margin:0 0 10px !important;border-radius:999px !important;border:1.5px solid rgba(20,20,20,.18) !important;background:#fff !important;font-size:16px !important;font-weight:700 !important;color:var(--ink) !important;outline:none !important;transition:border-color .2s ease,box-shadow .2s ease !important}
+.gate-panel input#post-url:focus{border-color:var(--cobalt) !important;box-shadow:0 0 0 3px rgba(17,68,255,.15) !important}
+#pro-btn.pro-cta{display:flex !important;align-items:center;justify-content:center;width:100% !important;box-sizing:border-box !important;padding:14px 20px !important;border-radius:999px !important;background:var(--cobalt) !important;color:#fff !important;font-family:var(--display) !important;font-size:16px !important;font-weight:700 !important;border:0 !important;box-shadow:0 10px 24px rgba(17,68,255,.28) !important;cursor:pointer !important;transition:transform .22s var(--ease),box-shadow .22s var(--ease) !important}
+#pro-btn.pro-cta:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(17,68,255,.34) !important}
+#pro-btn.pro-cta:active{transform:scale(.985) !important}
+.skip-link{margin-top:10px !important;color:rgba(92,83,64,.55) !important;font-size:12px !important;font-weight:700 !important;text-decoration:underline;text-underline-offset:3px;animation:skipReveal .45s ease 2.6s forwards !important}

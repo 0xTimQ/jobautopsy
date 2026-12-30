@@ -2773,18 +2773,19 @@ Ship one production workflow with an eval set, a rollback, and a weekly failure 
       </div>
     `:`
     <div class="gate-panel" id="gate">
-      <div class="gate-meta">Step 2 of 2 · Free Pro Upgrade <span class="free-pill-meta">$0 · 5 sec</span></div>
+      <div class="gate-prog-row"><span>Step 2 of 2 · Final boost</span><b>70% unlocked</b></div>
+      <div class="gate-prog-track"><i style="width:70%"></i></div>
       <h2>Unlock Full 2027 Survival Kit</h2>
       <ul class="pro-perks">
-        <li><span>🔒</span><div>Exact <b>$180K+ safe pivot roles</b> for your job</div></li>
-        <li><span>🔒</span><div>Hidden <b>CLAUDE.md agent setup</b> + 4 prompts</div></li>
-        <li><span>🔒</span><div>Gold <b>AI-PROOF 2027</b> badge on your card</div></li>
+        <li><span>✦</span><div><b>$180K+ AI-proof pivot roles</b> for your job</div></li>
+        <li><span>✦</span><div>Role <b>CLAUDE.md setup</b> + 4 copy-paste prompts</div></li>
+        <li><span>✦</span><div>Gold <b>AI-PROOF 2027</b> badge on your share card</div></li>
       </ul>
-      <a class="open-post-btn" href="https://x.com/0xTimQ/status/2138079479994204290" target="_blank" rel="noopener">1. Open X post → tap Share → Copy link ↗</a>
-      <input id="post-url" placeholder="2. Paste copied X post link here..." value="${le(o.postUrl)}" />
+      <a class="open-post-btn" href="https://x.com/0xTimQ/status/2138079479994204290" target="_blank" rel="noopener">1. Open X post → Share → Copy link ↗</a>
+      <input id="post-url" placeholder="2. Paste X post link here..." value="${le(o.postUrl)}" />
       ${o.postError?`<p class="gate-meta" style="color:var(--alert)">${o.postError}</p>`:""}
-      <button class="solid blue wide pro-cta" id="pro-btn">Unlock Full Survival Kit →</button>
-      <button class="skip-link" id="skip-btn" type="button">skip, view basic score only (no 2027 kit)</button>
+      <button class="solid blue wide pro-cta" id="pro-btn">Unlock Full Kit & Enter →</button>
+      <button class="skip-link" id="skip-btn" type="button">skip, enter basic version only</button>
     </div>
   `}function qt(){return Je()?`
     <div class="entry-gate" id="entry-gate">
