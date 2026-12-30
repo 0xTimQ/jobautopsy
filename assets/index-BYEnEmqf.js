@@ -3643,3 +3643,360 @@ document.addEventListener("click",event=>{
  o.jaPersonal={job:o.job,off:Object.create(null)};
  jaPersonalUpdate();
 });
+
+
+/* ja-viral-v4 */
+(function(){
+  const JA_YEARS=[2026,2027,2028,2029,2030];
+  const jaLink={job:"",name:"",active:false,pending:null};
+  function jaClean(v,max){
+    return String(v==null?"":v).replace(/[\u0000-\u001f\u007f<>]/g," ").replace(/\s+/g," ").trim().slice(0,max);
+  }
+  function jaGc(path,title){
+    try{
+      if(window.goatcounter&&typeof window.goatcounter.count==="function"){
+        window.goatcounter.count({path:path,title:title,event:true});
+      }
+    }catch(_){}
+  }
+  function jaYear(){
+    const y=Number(o.jaYear)||2026;
+    return JA_YEARS.includes(y)?y:2026;
+  }
+  function jaYearScore(job){
+    const base=jaPersonalScore(job);
+    const t=(jaYear()-2026)/4;
+    const room=Math.max(0,99-base);
+    return Math.max(5,Math.min(99,Math.round(base+room*0.6*t)));
+  }
+  function jaHumanYear(i,n){
+    if(n<=1)return 2028;
+    return 2027+Math.round(i*3/(n-1));
+  }
+  function jaApplyYear(){
+    const job=o.job;
+    if(!job||o.view!=="result")return;
+    const year=jaYear();
+    const score=jaYearScore(job);
+    cancelAnimationFrame(ye);
+    o.countPct=score;
+    document.querySelectorAll("[data-count]").forEach(el=>{el.textContent=score+"%";});
+    document.querySelectorAll("[data-personal-score]").forEach(el=>{el.textContent=score+"%";});
+    const salary=document.querySelector("[data-personal-salary]");
+    if(salary)salary.textContent=U(o.salary*score/100);
+    const label=document.querySelector("[data-ja-year-label]");
+    if(label)label.textContent=year+" · "+(year===2026?"Current risk":"Projected risk");
+    const ys=document.querySelector("[data-ja-year-score]");
+    if(ys)ys.textContent=score+"%";
+    const slider=document.querySelector("#ja-year-slider");
+    if(slider&&Number(slider.value)!==year)slider.value=String(year);
+    document.querySelectorAll(".ja-year-tick").forEach(el=>{
+      el.classList.toggle("is-on",Number(el.dataset.year)===year);
+    });
+    const state=jaPersonal(job);
+    document.querySelectorAll("[data-personal-task]").forEach(input=>{
+      const key=input.getAttribute("data-personal-task")||"";
+      const card=input.closest(".personal-task");
+      if(!card)return;
+      let badge=card.querySelector(".ja-task-when");
+      if(!badge){
+        badge=document.createElement("span");
+        badge.className="ja-task-when";
+        const text=card.querySelector(".personal-task-text");
+        (text||card).appendChild(badge);
+      }
+      const off=!!state.off[key];
+      card.classList.remove("ja-taken","ja-new","ja-later");
+      if(off){
+        badge.textContent="Not in your day";
+        badge.className="ja-task-when is-off";
+        return;
+      }
+      if(key.indexOf("ai-")===0){
+        badge.textContent="Taken by AI";
+        badge.className="ja-task-when is-taken";
+        card.classList.add("ja-taken");
+        return;
+      }
+      const idx=Number(key.split("-")[1])||0;
+      const ty=jaHumanYear(idx,job.human.length);
+      if(ty<=year){
+        badge.textContent="Taken by "+ty;
+        badge.className="ja-task-when is-new";
+        card.classList.add("ja-new");
+      }else{
+        badge.textContent="Still yours in "+year;
+        badge.className="ja-task-when is-later";
+        card.classList.add("ja-later");
+      }
+    });
+  }
+  function jaHelloText(){
+    const name=jaLink.name;
+    const jobTitle=jaLink.job;
+    if(name&&jobTitle)return "Hey "+name+", 7 AI models just audited "+jobTitle;
+    if(name)return "Hey "+name+", someone sent you a Job Autopsy";
+    if(jobTitle)return "7 AI models just audited "+jobTitle;
+    return "";
+  }
+  function jaMountGate(){
+    if(!jaLink.active)return;
+    const panel=document.querySelector("#gate");
+    if(!panel)return;
+    const text=jaHelloText();
+    if(!text)return;
+    let el=panel.querySelector(".ja-gate-hello");
+    if(!el){
+      el=document.createElement("p");
+      el.className="ja-gate-hello";
+      const teaser=panel.querySelector(".gate-teaser");
+      if(teaser)teaser.before(el);
+      else{
+        const h2=panel.querySelector("h2");
+        if(h2)h2.after(el);else panel.prepend(el);
+      }
+    }
+    el.textContent=text;
+  }
+  function jaBannerText(){
+    if(!jaLink.name)return "";
+    return "Hey "+jaLink.name+", someone sent you a Job Autopsy";
+  }
+  function jaMountResult(){
+    if(o.view!=="result"||!o.job)return;
+    const shell=document.querySelector("#app .shell");
+    if(!shell)return;
+    const bannerText=jaBannerText();
+    if(bannerText&&!shell.querySelector(".ja-sent-banner")){
+      const b=document.createElement("p");
+      b.className="ja-sent-banner";
+      b.textContent=bannerText;
+      const head=shell.querySelector(".result-head");
+      if(head)head.before(b);else shell.prepend(b);
+    }
+    const score=shell.querySelector(".score");
+    if(score&&!shell.querySelector(".ja-timeline")){
+      const box=document.createElement("section");
+      box.className="ja-timeline";
+      box.setAttribute("aria-label","Risk timeline 2026 to 2030");
+      const top=document.createElement("div");
+      top.className="ja-timeline-top";
+      const h=document.createElement("h2");
+      h.textContent="Timeline 2026 to 2030";
+      const lab=document.createElement("p");
+      lab.className="ja-timeline-status";
+      lab.setAttribute("data-ja-year-label","");
+      top.append(h,lab);
+      const row=document.createElement("div");
+      row.className="ja-timeline-score";
+      const strong=document.createElement("strong");
+      strong.setAttribute("data-ja-year-score","");
+      const span=document.createElement("span");
+      span.textContent="AI risk that year";
+      row.append(strong,span);
+      const slider=document.createElement("input");
+      slider.type="range";
+      slider.id="ja-year-slider";
+      slider.min="2026";
+      slider.max="2030";
+      slider.step="1";
+      slider.value=String(jaYear());
+      slider.setAttribute("aria-label","Year");
+      const ticks=document.createElement("div");
+      ticks.className="ja-years";
+      JA_YEARS.forEach(y=>{
+        const t=document.createElement("button");
+        t.type="button";
+        t.className="ja-year-tick";
+        t.dataset.year=String(y);
+        t.textContent=String(y);
+        ticks.appendChild(t);
+      });
+      box.append(top,row,slider,ticks);
+      const head=shell.querySelector(".result-head");
+      if(head)head.after(box);else score.after(box);
+    }
+    if(!shell.querySelector(".ja-roast")){
+      const card=document.createElement("section");
+      card.className="ja-roast";
+      const h=document.createElement("h2");
+      h.textContent="Roast a friend's job";
+      const p=document.createElement("p");
+      p.textContent="Send them their own autopsy.";
+      const fields=document.createElement("div");
+      fields.className="ja-roast-fields";
+      const name=document.createElement("input");
+      name.id="ja-roast-name";
+      name.type="text";
+      name.maxLength=32;
+      name.placeholder="Friend's name";
+      name.autocomplete="off";
+      name.setAttribute("aria-label","Friend's name");
+      const job=document.createElement("input");
+      job.id="ja-roast-job";
+      job.type="text";
+      job.maxLength=80;
+      job.placeholder="Job title";
+      job.autocomplete="off";
+      job.setAttribute("aria-label","Job title");
+      job.value=o.job.title||"";
+      const btn=document.createElement("button");
+      btn.type="button";
+      btn.className="solid blue";
+      btn.id="ja-roast-copy";
+      btn.textContent="Copy roast link";
+      fields.append(name,job,btn);
+      card.append(h,p,fields);
+      const summary=shell.querySelector(".summary");
+      if(summary)summary.after(card);
+      else shell.appendChild(card);
+    }
+    if(!shell.querySelector(".ja-board")){
+      const roles=[
+        ["software-engineer","Software Engineer"],
+        ["product-manager","Product Manager"],
+        ["lawyer","Lawyer"],
+        ["graphic-designer","Graphic Designer"],
+        ["accountant","Accountant"],
+        ["customer-support","Customer Support"],
+        ["registered-nurse","Nurse"],
+        ["plumber","Plumber"]
+      ];
+      const board=document.createElement("section");
+      board.className="ja-board";
+      const h=document.createElement("h2");
+      h.textContent="Most checked today";
+      const grid=document.createElement("div");
+      grid.className="ja-board-grid";
+      roles.forEach(([id,label])=>{
+        const job=Z(id);
+        if(!job)return;
+        const b=document.createElement("button");
+        b.type="button";
+        b.className="ja-board-item";
+        b.dataset.jaJob=id;
+        const title=document.createElement("span");
+        title.textContent=label;
+        const pct=document.createElement("b");
+        pct.textContent=job.exposure+"%";
+        pct.className=job.exposure>=70?"high":job.exposure>=40?"medium":"low";
+        b.append(title,pct);
+        grid.appendChild(b);
+      });
+      board.append(h,grid);
+      const pack=shell.querySelector(".survival-pack");
+      const kit=shell.querySelector("#escape-kit");
+      if(pack)pack.after(board);
+      else if(kit)kit.before(board);
+      else shell.appendChild(board);
+    }
+    if(!shell.querySelector(".ja-next")){
+      const card=document.createElement("section");
+      card.className="ja-next";
+      const h=document.createElement("h2");
+      h.textContent="Next free tool drops on @0xTimQ this week";
+      const p=document.createElement("p");
+      p.textContent="Follow @0xTimQ so you don't miss the next drop";
+      const a=document.createElement("a");
+      a.className="solid blue";
+      a.href="https://x.com/0xTimQ";
+      a.target="_blank";
+      a.rel="noopener noreferrer";
+      a.textContent="Follow @0xTimQ";
+      card.append(h,p,a);
+      const footer=shell.querySelector(".footer");
+      if(footer)footer.before(card);else shell.appendChild(card);
+    }
+    jaApplyYear();
+  }
+  function jaTryOpenPending(){
+    if(!jaLink.pending)return;
+    if(typeof Je==="function"&&Je())return;
+    const job=jaLink.pending;
+    jaLink.pending=null;
+    if(job)V(job,job.salary);
+  }
+  const jaBaseM=M;
+  M=function(){
+    jaBaseM();
+    jaMountGate();
+    jaMountResult();
+    jaTryOpenPending();
+  };
+  const jaBasePersonal=jaPersonalUpdate;
+  jaPersonalUpdate=function(){
+    jaBasePersonal();
+    jaApplyYear();
+  };
+  const jaBaseV=V;
+  V=function(a,n){
+    o.jaYear=2026;
+    return jaBaseV(a,n);
+  };
+  document.addEventListener("input",event=>{
+    const slider=event.target&&event.target.id==="ja-year-slider"?event.target:null;
+    if(!slider||!o.job)return;
+    o.jaYear=Number(slider.value)||2026;
+    jaApplyYear();
+  });
+  document.addEventListener("click",event=>{
+    const tick=event.target&&event.target.closest?event.target.closest(".ja-year-tick"):null;
+    if(tick&&o.job){
+      o.jaYear=Number(tick.dataset.year)||2026;
+      jaApplyYear();
+      return;
+    }
+    const item=event.target&&event.target.closest?event.target.closest("[data-ja-job]"):null;
+    if(item){
+      const job=Z(item.dataset.jaJob);
+      if(job)V(job,job.salary);
+      return;
+    }
+    const copy=event.target&&event.target.closest?event.target.closest("#ja-roast-copy"):null;
+    if(!copy||!o.job)return;
+    const nameEl=document.querySelector("#ja-roast-name");
+    const jobEl=document.querySelector("#ja-roast-job");
+    const name=jaClean(nameEl?nameEl.value:"",32);
+    let jobTitle=jaClean(jobEl?jobEl.value:"",80);
+    if(!jobTitle)jobTitle=o.job.title||"";
+    let url="https://jobautopsy.work/?job="+encodeURIComponent(jobTitle);
+    if(name)url+="&for="+encodeURIComponent(name);
+    const done=()=>{
+      copy.textContent="Copied!";
+      copy.classList.add("is-copied");
+      setTimeout(()=>{copy.textContent="Copy roast link";copy.classList.remove("is-copied");},1600);
+      jaGc("roast-link-copy","Roast Link Copy");
+    };
+    const fallback=()=>{
+      if(typeof jaSurvivalFallbackCopy==="function"&&jaSurvivalFallbackCopy(url))done();
+      else J("Copy failed");
+    };
+    if(navigator.clipboard&&typeof navigator.clipboard.writeText==="function"){
+      navigator.clipboard.writeText(url).then(done).catch(fallback);
+    }else fallback();
+  });
+  document.addEventListener("click",event=>{
+    const replay=event.target&&event.target.closest?event.target.closest("#replay-btn"):null;
+    if(!replay)return;
+    setTimeout(jaApplyYear,1200);
+  });
+  (function boot(){
+    let params;
+    try{params=new URLSearchParams(location.search);}catch(_){return;}
+    const jobQ=jaClean(params.get("job")||"",80);
+    const nameQ=jaClean(params.get("for")||"",32);
+    if(!jobQ&&!nameQ)return;
+    jaLink.active=true;
+    jaLink.name=nameQ;
+    if(jobQ){
+      const resolved=Ke(jobQ);
+      if(resolved){
+        jaLink.job=resolved.title;
+        jaLink.pending=resolved;
+      }else jaLink.job=jobQ;
+    }
+    jaMountGate();
+    jaMountResult();
+    jaTryOpenPending();
+  })();
+})();
