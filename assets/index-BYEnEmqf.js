@@ -2957,7 +2957,6 @@ function kt(){return[...ee].sort((a,n)=>n.exposure-a.exposure||a.title.localeCom
           <button type="button" data-chip="Accountant">Accountant</button>
           <button type="button" data-chip="Software Engineer">Developer</button>
         </div>
-        ${jaSponsorBar()}
         ${Mt()}
       </section>
     </div>
@@ -3144,7 +3143,6 @@ function kt(){return[...ee].sort((a,n)=>n.exposure-a.exposure||a.title.localeCom
       ${Rt(a)}
       ${jaSurvivalPack(a)}
       ${Ot(a)}
-      ${jaSponsorBar()}
         ${Tt()}
     </div>
   `}function It(){if(!o.modal)return"";if(o.modal==="risk"||o.modal==="safe"){const a=o.riskQuery.trim().toLowerCase(),n=kt().filter(t=>!a||t.title.toLowerCase().includes(a)||t.category.toLowerCase().includes(a)).sort((t,r)=>o.modal==="safe"?t.exposure-r.exposure:r.exposure-t.exposure);return he(o.modal==="safe"?"Safest jobs":"Highest risk",`
@@ -3550,29 +3548,4 @@ document.addEventListener("click",async event=>{
     if(status&&!pack.querySelector(".survival-manual"))status.textContent="";
     jaSurvivalTimers.delete(button);
   },1800));
-});
-
-function jaSponsorBar(){
- const slots=[
-  ["I","Your Brand Here · $299/wk · $499/mo","Main page · featured for 35k+ visitors checking AI job risk"],
-  ["II","Sponsor a Job Category · $149/wk · $299/mo","Place your AI tool, SaaS, or course inside specific job autopsies"]
- ];
- return '<aside class="ja-sponsor-bar" aria-label="Sponsorship opportunities">'+
-  '<div class="ja-sponsor-head"><span>SUPPORTED BY · KEEP JOB AUTOPSY FREE</span>'+
-  '<span class="ja-sponsor-status"><i aria-hidden="true"></i>35k+ visitors · DM open</span></div>'+
-  '<div class="ja-sponsor-grid">'+slots.map(s=>
-   '<div class="ja-sponsor-card"><span class="ja-sponsor-badge" aria-hidden="true">'+s[0]+'</span>'+
-   '<div class="ja-sponsor-copy"><h2>'+te(s[1])+'</h2><p>'+te(s[2])+'</p></div>'+
-   '<a class="ja-sponsor-dm" href="https://x.com/messages/compose?recipient_id=74138673" target="_blank" rel="noopener noreferrer" aria-label="DM to book: '+te(s[1])+'">DM to book ↗</a>'+
-   '</div>').join("")+
-  '</div></aside>';
-}
-document.addEventListener("click",event=>{
- const link=event.target&&event.target.closest?event.target.closest("a.ja-sponsor-dm"):null;
- if(!link)return;
- try{
-  if(window.goatcounter&&typeof window.goatcounter.count==="function"){
-   window.goatcounter.count({path:"sponsor-dm-click",title:"Sponsor DM Click",event:true});
-  }
- }catch(_){}
 });
