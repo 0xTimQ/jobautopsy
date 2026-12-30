@@ -26,5 +26,35 @@
   </head>
   <body>
     <div id="app"></div>
+      <script>
+      /* jobautopsy-gc-events */
+      (function () {
+        function gcEvent(path, title) {
+          function send() {
+            if (window.goatcounter && typeof window.goatcounter.count === "function") {
+              window.goatcounter.count({ path: path, title: title, event: true });
+              return true;
+            }
+            return false;
+          }
+          if (!send()) {
+            setTimeout(send, 1000);
+          }
+        }
+        document.addEventListener("click", function (e) {
+          var t = e.target && e.target.closest ? e.target.closest("#follow-btn, #pro-btn") : null;
+          if (!t) return;
+          if (t.id === "follow-btn") {
+            gcEvent("follow-click", "Gate Follow Click");
+          } else if (t.id === "pro-btn") {
+            var inp = document.querySelector("#post-url");
+            var val = inp ? (inp.value || "").trim() : "";
+            if (/^https?:\/\/(www\.)?(x\.com|twitter\.com)\//i.test(val)) {
+              gcEvent("copylink-bonus", "Gate Copy-Link Bonus");
+            }
+          }
+        }, true);
+      })();
+    </script>
   </body>
 </html>
