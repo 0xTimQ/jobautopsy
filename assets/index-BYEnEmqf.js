@@ -2696,9 +2696,9 @@ Ship one production workflow with an eval set, a rollback, and a weekly failure 
     </header>
   `}function Mt(){return'<p class="footer landing-footer">jobautopsy.work • by @0xTimQ</p>'}function Tt(){return`
     <div class="footer">
-      jobautopsy.work • by @0xTimQ
+      jobautopsy.work • next free AI tool drops this week on @0xTimQ
       <div class="sponsor-slots">
-        <a href="${Ve}" target="_blank" rel="noopener">Follow @0xTimQ ↗</a>
+        <a href="${Ve}" target="_blank" rel="noopener">Stay followed on @0xTimQ ↗</a>
       </div>
     </div>
   `}function Et(){return'<svg viewBox="0 0 120 16" aria-hidden="true"><path d="M3 10 C 28 2, 62 15, 116 6" fill="none" stroke="#1144FF" stroke-width="5" stroke-linecap="round"/></svg>'}function tt(){var t;const a=((t=f==null?void 0:f.getLineup)==null?void 0:t.call(f))||["gemini","claude","astra","grok"],n={claude:"Claude",astra:"ChatGPT",gemini:"Gemini",grok:"Grok",deepseek:"DeepSeek",perplexity:"Perplexity",mistral:"Mistral"};return`
@@ -2767,7 +2767,7 @@ Ship one production workflow with an eval set, a rollback, and a weekly failure 
       <div class="gate-panel" id="gate">
         <div class="gate-meta">Step 1 of 2 · Required</div>
         <h2>Follow @0xTimQ</h2>
-        <p>Follow @0xTimQ on X to enter Job Autopsy and open the 90-day 2027 Escape Kit.</p>
+        <p>I drop a new free AI tool every week on X. Follow @0xTimQ to enter Job Autopsy &amp; unlock the 90-day 2027 Escape Kit.</p>
         <a class="solid blue wide" id="follow-btn" href="${Ve}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Follow @0xTimQ on X ↗</a>
         ${o.verifying?`<div class="progress"><i style="width:${o.verifyPct}%"></i></div><p class="gate-meta">Verifying in 5 seconds...</p>`:""}
       </div>
