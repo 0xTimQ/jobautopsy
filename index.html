@@ -49,7 +49,7 @@
           } else if (t.id === "pro-btn") {
             var inp = document.querySelector("#post-url");
             var val = inp ? (inp.value || "").trim() : "";
-            if (/^https?:\/\/(www\.)?(x\.com|twitter\.com)\//i.test(val)) {
+            if (/^(https?:\/\/)?(www\.|mobile\.)?(x\.com|twitter\.com)\//i.test(val)) {
               gcEvent("copylink-bonus", "Gate Copy-Link Bonus");
             }
           } else if (t.id === "skip-btn") {
