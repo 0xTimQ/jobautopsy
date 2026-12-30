@@ -2773,13 +2773,18 @@ Ship one production workflow with an eval set, a rollback, and a weekly failure 
       </div>
     `:`
     <div class="gate-panel" id="gate">
-      <div class="gate-meta">Step 2 of 2 · Free Pro Upgrade</div>
-      <h2>Unlock Full 2027 Survival Kit ($0)</h2>
-      <p>Optional boost: paste the X post link (Share → Copy link) to unlock the hidden CLAUDE.md agent config, $180K+ AI-proof pivot roles, SaaS Cost-Cutter table, and the gold AI-PROOF 2027 badge.</p>
-      <input id="post-url" placeholder="https://x.com/0xTimQ/status/..." value="${le(o.postUrl)}" />
+      <div class="gate-meta">Step 2 of 2 · Free Pro Upgrade <span class="free-pill-meta">$0 · 5 sec</span></div>
+      <h2>Unlock Full 2027 Survival Kit</h2>
+      <ul class="pro-perks">
+        <li><span>🔒</span> Exact <b>$180K+ safe pivot roles</b> for your job</li>
+        <li><span>🔒</span> Hidden <b>CLAUDE.md agent setup</b> + 4 prompts</li>
+        <li><span>🔒</span> Gold <b>AI-PROOF 2027</b> badge on your card</li>
+      </ul>
+      <a class="open-post-btn" href="https://x.com/0xTimQ/status/2138079479994204290" target="_blank" rel="noopener">1. Open X post → tap Share → Copy link ↗</a>
+      <input id="post-url" placeholder="2. Paste copied X post link here..." value="${le(o.postUrl)}" />
       ${o.postError?`<p class="gate-meta" style="color:var(--alert)">${o.postError}</p>`:""}
-      <button class="solid blue wide" id="pro-btn">Unlock Full Survival Kit →</button>
-      <button class="ghost wide skip" id="skip-btn">Skip, view basic autopsy only →</button>
+      <button class="solid blue wide pro-cta" id="pro-btn">Unlock Full Survival Kit →</button>
+      <button class="skip-link" id="skip-btn" type="button">skip, view basic score only (no 2027 kit)</button>
     </div>
   `}function qt(){return Je()?`
     <div class="entry-gate" id="entry-gate">
