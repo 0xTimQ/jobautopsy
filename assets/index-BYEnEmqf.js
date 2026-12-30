@@ -3925,6 +3925,17 @@ document.addEventListener("click",event=>{
   function jaTryOpenPending(){
     if(!jaLink.pending)return;
     if(typeof Je==="function"&&Je())return;
+    if(!jaLink.stageReady){
+      if(!jaLink.stageWaiting){
+        jaLink.stageWaiting=true;
+        const go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+          jaLink.stageReady=true;
+          jaTryOpenPending();
+        }));
+        if(f&&f.ready&&typeof f.ready.then==="function")f.ready.then(go,go);else go();
+      }
+      return;
+    }
     const job=jaLink.pending;
     jaLink.pending=null;
     if(job)V(job,job.salary);
