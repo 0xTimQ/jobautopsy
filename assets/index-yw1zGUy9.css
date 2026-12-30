@@ -526,3 +526,11 @@
   .ja-timeline h2,.ja-roast h2,.ja-board h2,.ja-next h2{font-size:22px}
   .ja-year-tick{padding:4px 6px;font-size:12px}
 }
+
+/* ja-roast-jump */
+.ja-roast-jump{display:flex;width:max-content;max-width:100%;align-items:center;justify-content:center;margin:10px auto 2px;padding:8px 18px;border:2.5px solid var(--ink);border-radius:999px;background:var(--cobalt);color:#fff;font-family:var(--display);font-size:17px;font-weight:700;line-height:1.2;box-shadow:0 3px 0 var(--ink);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .2s var(--ease)}
+.ja-roast-jump:hover{transform:translateY(-2px)}
+.ja-roast-jump:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.ja-roast-jump:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.ja-roast{scroll-margin-top:16px}
+@media (max-width:760px){.ja-roast-jump{margin-top:8px;padding:7px 16px;font-size:16px}}

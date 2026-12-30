@@ -3775,6 +3775,19 @@ document.addEventListener("click",event=>{
       if(head)head.before(b);else shell.prepend(b);
     }
     const score=shell.querySelector(".score");
+    if(!shell.querySelector(".ja-roast-jump")){
+      const jump=document.createElement("button");
+      jump.type="button";
+      jump.className="ja-roast-jump";
+      jump.textContent="Roast a friend";
+      const banner=shell.querySelector(".ja-sent-banner");
+      const head=shell.querySelector(".result-head");
+      const topbar=shell.querySelector(".topbar");
+      if(banner)banner.after(jump);
+      else if(head)head.before(jump);
+      else if(topbar)topbar.after(jump);
+      else shell.prepend(jump);
+    }
     if(score&&!shell.querySelector(".ja-timeline")){
       const box=document.createElement("section");
       box.className="ja-timeline";
@@ -3940,6 +3953,20 @@ document.addEventListener("click",event=>{
     jaApplyYear();
   });
   document.addEventListener("click",event=>{
+    const jump=event.target&&event.target.closest?event.target.closest(".ja-roast-jump"):null;
+    if(jump){
+      const card=document.querySelector(".ja-roast");
+      const input=document.querySelector("#ja-roast-name");
+      const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if(card)card.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});
+      if(input){
+        const focusIt=()=>{try{input.focus({preventScroll:true});}catch(_){input.focus();}};
+        focusIt();
+        setTimeout(focusIt,reduce?50:650);
+      }
+      jaGc("roast-jump-click","Roast Jump Click");
+      return;
+    }
     const tick=event.target&&event.target.closest?event.target.closest(".ja-year-tick"):null;
     if(tick&&o.job){
       o.jaYear=Number(tick.dataset.year)||2026;
