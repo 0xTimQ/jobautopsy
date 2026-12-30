@@ -2921,11 +2921,11 @@ function kt(){return[...ee].sort((a,n)=>n.exposure-a.exposure||a.title.localeCom
       <div class="top-actions">
         <button class="nav-link" data-open="risk">Highest risk</button>
         <button class="nav-link" data-open="safe">Safest jobs</button>
-        <a class="ca-pill" href="https://pump.fun/coin/jobfcYevYwiM7v8KRbDEzBexR3BDEdAvUHXH87ivJXZ" target="_blank" rel="noopener noreferrer" style="text-decoration:none" title="Open on pump.fun"><span class="ca-tag">CA</span><span class="ca-addr">jobfcY...vJXZ</span><span class="ca-act">pump.fun ↗</span></a>
+        <a class="ca-pill" href="https://pump.fun/coin/jobfcYevYwiM7v8KRbDEzBexR3BDEdAvUHXH87ivJXZ" target="_blank" rel="noopener noreferrer" style="text-decoration:none" title="Open on pump.fun"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="display:block;flex-shrink:0"><g transform="rotate(-45 12 12)"><rect x="3" y="7" width="18" height="10" rx="5" fill="#ffffff" stroke="#1a1613" stroke-width="2"/><path d="M12 7h4a5 5 0 0 1 0 10h-4V7z" fill="#53d88b" stroke="#1a1613" stroke-width="2"/><line x1="12" y1="7" x2="12" y2="17" stroke="#1a1613" stroke-width="2"/></g></svg><span class="ca-addr">CA</span></a>
         <button class="pill-black" id="kit-nav">2027 Escape Kit ↗</button>
       </div>
     </header>
-  `}function Mt(){return'<p class="footer landing-footer">jobautopsy.work • by @0xTimQ • <a class="ca-inline" href="https://pump.fun/coin/jobfcYevYwiM7v8KRbDEzBexR3BDEdAvUHXH87ivJXZ" target="_blank" rel="noopener noreferrer">CA: jobfcYevYwiM7v8KRbDEzBexR3BDEdAvUHXH87ivJXZ ↗</a></p>'}function Tt(){return`
+  `}function Mt(){return'<p class="footer landing-footer">jobautopsy.work • by @0xTimQ</p>'}function Tt(){return`
     <div class="footer">
       jobautopsy.work • next free AI tool drops this week on @0xTimQ
       <div class="sponsor-slots">

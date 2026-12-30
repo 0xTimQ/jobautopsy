@@ -494,4 +494,4 @@
 .ca-pill.is-copied{background:#e7f9ee;border-color:#15803d}
 .ca-pill.is-copied .ca-act{color:#15803d}
 .ca-inline{background:none;border:none;padding:0;color:inherit;font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;text-decoration:underline;cursor:pointer;word-break:break-all}
-@media (max-width:640px){.ca-pill{padding:5px 8px;font-size:11px}.ca-pill .ca-addr{display:none}}
+@media (max-width:640px){.ca-pill{padding:5px 8px;font-size:11px}.ca-pill .ca-addr{display:inline}}
