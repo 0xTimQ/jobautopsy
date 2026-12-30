@@ -2914,6 +2914,7 @@ Ship one production workflow with an eval set, a rollback, and a weekly failure 
       </section>
       ${Dt(a)}
       ${Rt(a)}
+      ${jaSurvivalPack(a)}
       ${Ot(a)}
       ${Tt()}
     </div>
@@ -2956,3 +2957,348 @@ Ship one production workflow with an eval set, a rollback, and a weekly failure 
     <button type="button" data-pick="${t.id}" class="${r===o.suggestIndex?"active":""}">
       <span>${t.title}</span><span>${t.exposure}%</span>
     </button>`).join("")}</div>`:"",a.querySelectorAll("[data-pick]").forEach(t=>{t.addEventListener("click",()=>V(Z(t.dataset.pick),Z(t.dataset.pick).salary))})}function M(){X.parentElement&&X.remove(),document.body.classList.toggle("entry-locked",Je()),vt.innerHTML=(o.view==="landing"?jt():Ft())+It()+qt(),Bt(),_e(),Wt(),o.view==="result"&&o.job&&Ze(o.job)}function Wt(){const a=document.querySelector("#entry-art");if(!a)return;const n=a.getContext("2d");(async()=>{const[r,e]=await Promise.all([Ne("./assets/crew.webp"),Ne("./assets/team.webp")]);n.clearRect(0,0,a.width,a.height);const i=[[r,49,636,545,592,78,300,150],[r,18,0,594,625,190,318,210],[r,612,628,618,605,330,330,230],[r,664,0,545,623,470,312,200],[e,23,1,607,622,575,300,155]];for(const[m,y,b,S,g,P,D,k]of i){const L=k*S/g;n.drawImage(m,y,b,S,g,P-L/2,D-k,L,k)}})().catch(()=>{})}function Ne(a){return new Promise((n,t)=>{const r=new Image;r.onload=()=>n(r),r.onerror=t,r.src=a})}function Bt(){var n,t,r,e,i,m,y,b,S,g,P,D,k,L,H,Y,G,z,de;(n=document.querySelector("#job-form"))==null||n.addEventListener("submit",d=>{d.preventDefault(),Pt()});const a=document.querySelector("#job-input");a==null||a.addEventListener("input",d=>{o.query=d.target.value,o.suggestOpen=!0,o.suggestIndex=0,f==null||f.noteTyping(),be()}),a==null||a.addEventListener("focus",()=>{o.suggestOpen=!0,o.query&&be()}),a==null||a.addEventListener("keydown",d=>{const C=me(o.query);d.key==="ArrowDown"&&(d.preventDefault(),o.suggestIndex=Math.min(C.length-1,o.suggestIndex+1),be()),d.key==="Enter"&&o.suggestOpen&&C[o.suggestIndex]&&o.query&&(d.preventDefault(),V(C[o.suggestIndex],C[o.suggestIndex].salary))}),document.querySelectorAll("[data-pick]").forEach(d=>{d.addEventListener("click",()=>V(Z(d.dataset.pick),Z(d.dataset.pick).salary))}),document.querySelectorAll("[data-chip]").forEach(d=>{d.addEventListener("click",()=>{const C=Ke(d.dataset.chip);V(C,C.salary)})}),document.querySelectorAll("[data-open]").forEach(d=>{d.addEventListener("click",()=>{o.modal=d.dataset.open,M()})}),document.querySelectorAll("[data-close]").forEach(d=>d.addEventListener("click",()=>{o.modal=null,M()})),(t=document.querySelector("[data-close-backdrop]"))==null||t.addEventListener("click",d=>{d.target.hasAttribute("data-close-backdrop")&&(o.modal=null,M())}),(r=document.querySelector("#risk-search"))==null||r.addEventListener("input",d=>{var C;o.riskQuery=d.target.value,M(),(C=document.querySelector("#risk-search"))==null||C.focus()}),document.querySelectorAll("[data-tab]").forEach(d=>{d.addEventListener("click",()=>{o.destTab=d.dataset.tab,M()})}),document.querySelectorAll("[data-escape]").forEach(d=>{d.addEventListener("click",()=>{o.inspectRole=o.job.escapes.find(C=>C.title===d.dataset.escape),o.modal="role",M()})}),document.querySelectorAll("[data-escape-job]").forEach(d=>{d.addEventListener("click",()=>V(Z(d.dataset.escapeJob),Z(d.dataset.escapeJob).salary))}),document.querySelectorAll("[data-mascot]").forEach(d=>{d.addEventListener("click",()=>f==null?void 0:f.inspectId(d.dataset.mascot))}),document.querySelectorAll("[data-rotate]").forEach(d=>{d.addEventListener("click",()=>{f==null||f.rotate(Number(d.dataset.rotate)||1),setTimeout(nt,700)})}),(e=document.querySelector("#home-btn"))==null||e.addEventListener("click",Qe),(i=document.querySelector("#back-home"))==null||i.addEventListener("click",Qe),(m=document.querySelector("#replay-btn"))==null||m.addEventListener("click",()=>{o.scanning=!0,o.countPct=0,f==null||f.replay(o.job.exposure,()=>{o.scanning=!1,Ae(o.job.exposure)})}),(y=document.querySelector("#salary"))==null||y.addEventListener("change",d=>{o.salary=Number(d.target.value)||o.job.salary,M()}),(b=document.querySelector("#unlock-btn"))==null||b.addEventListener("click",()=>{var d;(d=document.querySelector("#escape-kit"))==null||d.scrollIntoView({behavior:"smooth",block:"start"})}),(S=document.querySelector("#kit-nav"))==null||S.addEventListener("click",()=>{if(!o.job){J("Pick a job first");return}o.view!=="result"&&V(o.job,o.salary),setTimeout(()=>{var d;return(d=document.querySelector("#escape-kit"))==null?void 0:d.scrollIntoView({behavior:"smooth"})},50)}),(g=document.querySelector("#share-btn"))==null||g.addEventListener("click",Ut),(P=document.querySelector("#follow-btn"))==null||P.addEventListener("click",Yt),(D=document.querySelector("#pro-btn"))==null||D.addEventListener("click",Qt),(k=document.querySelector("#skip-btn"))==null||k.addEventListener("click",()=>{xe(),o.awaitingPro=!1,o.proInline=!1,M()}),(L=document.querySelector("#open-pro"))==null||L.addEventListener("click",()=>{var d;o.proInline=!0,M(),(d=document.querySelector("#post-url"))==null||d.focus()}),(H=document.querySelector("#post-url"))==null||H.addEventListener("input",d=>{o.postUrl=d.target.value}),document.querySelectorAll("[data-copy]").forEach(d=>{d.addEventListener("click",async()=>{await navigator.clipboard.writeText(o.job.prompts[Number(d.dataset.copy)].body),J("Prompt copied")})}),(Y=document.querySelector("#copy-claude"))==null||Y.addEventListener("click",async()=>{await navigator.clipboard.writeText(o.job.claudeMd),J("CLAUDE.md copied")}),(G=document.querySelector("#download-claude"))==null||G.addEventListener("click",()=>{const d=new Blob([o.job.claudeMd],{type:"text/markdown"}),C=document.createElement("a");C.href=URL.createObjectURL(d),C.download=`${o.job.id}-CLAUDE.md`,C.click()}),(z=document.querySelector("#copy-open-x"))==null||z.addEventListener("click",Ht),(de=document.querySelector("#download-png"))==null||de.addEventListener("click",()=>{const d=document.createElement("a");d.href=o.shareUrl,d.download=`${o.job.id}-job-autopsy.png`,d.click()})}function nt(){const a=document.querySelector("#mascot-keys");if(!a||!f)return;const n=f.getLineup(),t={claude:"Claude",astra:"ChatGPT",gemini:"Gemini",grok:"Grok",deepseek:"DeepSeek",perplexity:"Perplexity",mistral:"Mistral"};a.querySelectorAll("[data-mascot]").forEach((r,e)=>{n[e]&&(r.dataset.mascot=n[e],r.textContent=t[n[e]])})}function Qe(){o.view="landing",o.scanning=!1,o.stolen=null,f==null||f.reset(),M()}async function Ut(){const a=pe(o.job),n=await ft(o.job,o.salary,Xe(),a);o.shareCanvas=n,o.shareUrl=n.toDataURL("image/png"),o.modal="share",M()}function Yt(){if(o.verifying)return;try{localStorage.setItem("ja_step1_ts",String(Date.now()))}catch(_){}o.verifying=!0,o.verifyPct=0,M();const a=Date.now();let finished=!1;const done=()=>{if(finished)return;finished=!0;clearInterval(ke);document.removeEventListener("visibilitychange",onBack);window.removeEventListener("focus",onBack);window.removeEventListener("pageshow",onBack);o.verifying=!1;o.gateStep=2;o.awaitingPro=!0;M()};const tick=()=>{const n=Math.min(100,(Date.now()-a)/5e3*100);o.verifyPct=n;const t=document.querySelector(".progress > i");t&&(t.style.width=n+"%");if(n>=100)done()};clearInterval(ke);ke=setInterval(tick,80);const onBack=()=>{if(document.visibilityState==="visible"&&Date.now()-a>=3500){document.removeEventListener("visibilitychange",onBack);window.removeEventListener("focus",onBack);done()}};document.addEventListener("visibilitychange",onBack);window.addEventListener("focus",onBack);window.addEventListener("pageshow",onBack)}function Nt(a){return/^(https?:\/\/)?(www\.|mobile\.)?(x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/i.test(a.trim())}function Qt(){var n;const a=((n=document.querySelector("#post-url"))==null?void 0:n.value)||o.postUrl;if(o.postUrl=a,!Nt(a)){o.postError="Paste a valid x.com or twitter.com post link.",M();return}xe(),localStorage.setItem(ze,"true"),o.postError="",o.awaitingPro=!1,o.proInline=!1,M(),J("Pro kit unlocked")}async function Ht(){try{const n=await new Promise(t=>o.shareCanvas.toBlob(t,"image/png"));navigator.clipboard&&window.ClipboardItem&&(await navigator.clipboard.write([new ClipboardItem({"image/png":n})]),J("Share card copied"))}catch{J("Image copy blocked — use Download PNG")}const a=encodeURIComponent(yt(o.job,o.salary,pe(o.job)));window.open(`https://twitter.com/intent/tweet?text=${a}`,"_blank","noopener")}f=ut(X,{onInspect:xt});window.__jobAutopsy={inspect:a=>f.inspectId(a),rotate:(a=1)=>f.rotate(a),lineup:()=>f.getLineup(),ready:f.ready};M();f.ready.then(()=>_e());
+
+function jaSurvivalPrompts(job){
+  const analysis=pe(job);
+  const ranked=[...analysis.rows].sort((a,b)=>b.pct-a.pct);
+  const top=analysis.top;
+  const second=ranked[1]||top;
+  const third=ranked[2]||second;
+  const ai=job.ai||[];
+  const human=job.human||[];
+  const modelIndex=Se.findIndex(m=>m.id===top.id);
+  const riskTask=ai[modelIndex]||ai[modelIndex%Math.max(ai.length,1)]||ai[0]||["Repetitive daily work","Start with a small, repeatable task."];
+  const humanTask=human[0]||["Review the final result","Keep a human responsible for the outcome."];
+  const pivots=job.escapes||[];
+  const pivot=pivots[0]||{title:job.title,bridge:job.pivot||"",risk:job.exposure};
+  const alt=pivots[1];
+  const bullets=items=>items.map(t=>"- "+t[0]).join("\n");
+  const core=ai.slice(0,5);
+  const safe=human.slice(0,3);
+  const checks={
+    Tech:"correctness, security, permissions, and anything that would be hard to roll back",
+    Design:"brand fit, accessibility, usability, and consistency with the existing design",
+    Marketing:"factual accuracy, brand voice, audience fit, and unsupported claims",
+    Media:"factual accuracy, sourcing, copyright, voice, and audience fit",
+    Finance:"every calculation, source record, date, and reconciliation difference",
+    Legal:"jurisdiction, current rules, citations, deadlines, and client confidentiality",
+    Healthcare:"patient safety, privacy, clinical accuracy, and the need for qualified sign-off",
+    Trades:"physical safety, measurements, applicable codes, and conditions that need an on-site check",
+    Operations:"missing inputs, handoff errors, deadlines, and exceptions to the normal process",
+    Sales:"customer context, factual claims, pricing, and commitments I am authorized to make",
+    Education:"accuracy, age appropriateness, accessibility, and alignment with the learning objective"
+  };
+  const check=checks[job.category]||"factual accuracy, missing context, privacy, and anything that needs expert sign-off";
+  let auditFocus;
+  if(job.exposure>=60){
+    auditFocus="Exposure is high. Find every bullet that mainly describes production work AI can now do, and rewrite my resume to lead with judgment, ownership, and a credible move toward "+pivot.title+".";
+  }else if(job.exposure>=35){
+    auditFocus="Exposure is mixed. Separate routine work I should delegate from responsibilities I should expand, and show how I can combine both in this role.";
+  }else{
+    auditFocus="Exposure is relatively low. Do not rewrite my whole career around AI. Keep the strongest human responsibilities front and center, and use AI only where it removes admin work.";
+  }
+  return [
+    {
+      title:"Automate your #1 at-risk task",
+      preview:"Use "+top.name+" to build a reusable workflow: "+riskTask[0]+". Add a review checklist before handing it off.",
+      text:[
+        "Act as "+top.name+", my workflow assistant. I work as a "+job.title+". Help me automate this at-risk part of my job:",
+        riskTask[0]+".",
+        "Why it is exposed: "+riskTask[1],
+        "",
+        "My current process and anonymized example:",
+        "[paste your input, steps, and an example of a finished result]",
+        "",
+        "1. Ask up to 3 questions about anything missing before changing the process.",
+        "2. Split the task into steps. Mark each step as delegate to AI, AI drafts and I review, or keep fully human.",
+        "3. Write one reusable prompt that turns my usual input into a finished first draft.",
+        "4. Run that prompt on my example and show the result.",
+        "5. Give me a 2-minute review checklist covering "+check+", plus the failure cases where I must stop and do the work manually.",
+        "6. Suggest a test using 5 past examples. Compare time and errors before I rely on this workflow.",
+        "The final decision stays with me, especially here: "+humanTask[0]+"."
+      ].join("\n")
+    },
+    {
+      title:"10x your daily output",
+      preview:"Build a daily AI workflow covering "+core.length+" core tasks of a "+job.title+". Your focus stays here: "+humanTask[0]+".",
+      text:[
+        "I work as a "+job.title+". Build me a daily operating system where I direct AI and own the final work.",
+        "",
+        "My core repeatable tasks:",
+        bullets(core),
+        "",
+        "Work I should keep owning:",
+        bullets(safe),
+        "",
+        "Available tools: "+top.name+", "+second.name+", and "+third.name+". Use only tools my workplace allows.",
+        "My actual tasks for today:",
+        "[paste today's task list, deadlines, and available hours]",
+        "",
+        "Return:",
+        "1. A table assigning each repeatable task to one model, with the input I need to provide, the output I expect, and the person or check that approves it.",
+        "2. A time-blocked day: 15-minute morning triage, one batched AI-drafting session, focused human work, an afternoon review, and a 10-minute end-of-day handoff.",
+        "3. Three reusable short prompts for the tasks that take me the most time.",
+        "4. A weekly scorecard tracking cycle time, rework, and errors caught, with a simple way to record my baseline.",
+        "Put my reclaimed time toward this direction: "+job.pivot,
+        "Remove confidential and personal information before pasting work data. Flag missing information instead of inventing it."
+      ].join("\n")
+    },
+    {
+      title:"Audit your resume & skills for 2027",
+      preview:"Find the weak spots in your resume at "+job.exposure+"% AI exposure and rewrite it around the work that still needs you.",
+      text:[
+        "Act as a skeptical hiring manager reviewing my resume for 2027. I work as a "+job.title+".",
+        "Job Autopsy estimates this role's AI exposure at "+job.exposure+"%, with "+job.window+" as the timeframe to prepare for. Treat this as a planning signal, not a guaranteed prediction.",
+        auditFocus,
+        "",
+        "Tasks becoming easier to automate:",
+        bullets(ai.slice(0,3)),
+        "",
+        "Human responsibilities to make visible:",
+        bullets(safe),
+        "",
+        "My target direction: "+pivot.title+(alt?" (alternative: "+alt.title+")":"")+".",
+        "",
+        "My resume (remove contact details):",
+        "[paste resume]",
+        "",
+        "Give me:",
+        "1. The 3 weakest bullets and a rewritten version of each, highlighting my decisions and results.",
+        "2. A new 2-line professional summary for this direction.",
+        "3. A skills table: keep, improve for 2027, or stop emphasizing, with one piece of evidence that would prove each skill.",
+        "4. The 3 biggest skill gaps and a specific way to close each one within 30 days.",
+        "Do not invent metrics, employers, tools, or achievements. Use [add number] where I need to supply evidence."
+      ].join("\n")
+    },
+    {
+      title:"Build a 90-day AI-proof portfolio project",
+      preview:"Plan a portfolio project that helps you move from "+job.title+" to "+pivot.title+", one week at a time.",
+      text:[
+        "Help me move from "+job.title+" toward "+pivot.title+(alt?" or "+alt.title:"")+".",
+        "Pivot direction: "+job.pivot,
+        "Bridge: "+pivot.bridge,
+        "Project idea: "+job.project,
+        "",
+        "Time available per week: [e.g. 5 hours]",
+        "Tools and budget: [list them; default to free tools]",
+        "",
+        "Turn this into a 90-day plan I can finish:",
+        "- Days 1-30: write a one-page brief naming the user, the problem, and the current baseline. Starting point from my roadmap: "+job.weeks.m1[0],
+        "- Days 31-60: build the smallest working version using "+top.name+" where useful. Define 5 realistic test cases, including one failure case.",
+        "- Days 61-90: test it with 3 people, fix the biggest issue, and ship a one-page case study plus a 2-minute demo.",
+        "The project must demonstrate these human strengths:",
+        bullets(safe),
+        "",
+        "Give me weekly deliverables, what to cut from scope, and a definition of done. Use public or synthetic data only.",
+        "Finish with a portfolio headline and a 60-second explanation I could give in an interview for "+pivot.title+"."
+      ].join("\n")
+    },
+    {
+      title:"Negotiate your role into an AI-lead position",
+      preview:"Get a message to your manager, a 30-day pilot proposal, and answers to the objections you're likely to hear.",
+      text:[
+        "Act as a practical career coach. I work as a "+job.title+" and want to propose taking ownership of AI workflows on my team, with a longer-term path toward "+pivot.title+".",
+        "",
+        "Context for my manager:",
+        "[paste team goals, manager's priorities, and any results I have so far]",
+        "",
+        "Draft a 30-day pilot I could lead:",
+        "- Start with: "+riskTask[0]+", using "+top.name+" if approved.",
+        "- If the first pilot works, expand to: "+(ai.find(t=>t[0]!==riskTask[0])||riskTask)[0]+".",
+        "- Keep human accountability for: "+humanTask[0]+".",
+        "Include baseline and success metrics for time saved, quality, and errors, plus safeguards for "+check+".",
+        "",
+        "Then write:",
+        "1. A short message asking my manager for a 20-minute meeting.",
+        "2. A 60-second spoken pitch that connects my pilot to the team's goals.",
+        "3. Calm responses to 3 objections: no budget, AI is not a priority yet, and show me results first.",
+        "4. A closing ask for a defined pilot owner role and a review date to discuss expanded responsibilities, title, or compensation based on results.",
+        "Keep the tone collaborative and natural. Do not invent results or threaten to leave."
+      ].join("\n")
+    }
+  ];
+}
+
+let jaSurvivalPlushId=0;
+function jaSurvivalPlush(id,cls){
+  const index=Math.max(0,se.indexOf(id));
+  const v=ve[index];
+  const uid="ja-survival-plush-"+(++jaSurvivalPlushId);
+  const box=v.slice(1).join(" ");
+  return '<svg class="survival-plush '+(cls||"")+'" viewBox="'+box+'" aria-hidden="true" focusable="false">'+
+    '<defs><clipPath id="'+uid+'"><rect x="'+v[1]+'" y="'+v[2]+'" width="'+v[3]+'" height="'+v[4]+'"/></clipPath></defs>'+
+    '<image href="./assets/'+(v[0]===0?"crew":"team")+'.webp" x="0" y="0" width="1254" height="1254" clip-path="url(#'+uid+')"/></svg>';
+}
+
+const jaSurvivalIcons={
+ toolbox:'<path d="M17 14v-5h14v5" fill="#fff7dc"/><rect x="5" y="14" width="38" height="26" rx="6" fill="#ffad70"/><path d="M5 24h38" fill="none"/><rect x="20" y="20" width="8" height="10" rx="2" fill="#ffe27a"/><path d="M11 34h5" fill="none" stroke="#fff5dc"/>',
+ shield:'<path d="M24 4l17 7v12c0 11-8 17-17 21C15 40 7 34 7 23V11z" fill="#8fcfff"/><path d="M24 10l11 5v8c0 7-5 12-11 15z" fill="#c5e8ff" stroke="none"/><path d="M15 24l6 6 12-13" fill="none" stroke-width="4"/>',
+ rocket:'<path d="M15 28L7 30l-2 12 13-4M33 28l8 2 2 12-13-4" fill="#ff9f83"/><path d="M19 35c0 7 5 10 5 10s5-3 5-10" fill="#ffd45e"/><path d="M15 33c-3-13 1-23 9-29 8 6 12 16 9 29z" fill="#fff8e8"/><circle cx="24" cy="20" r="5.5" fill="#83c9f4"/><path d="M17 32h14" fill="none"/>',
+ crown:'<path d="M6 15l10 9L24 8l8 16 10-9-5 23H11z" fill="#ffd454"/><path d="M12 33h24" fill="none"/><circle cx="24" cy="25" r="3" fill="#f28e9d" stroke-width="2"/>',
+ Tech:'<rect x="7" y="8" width="34" height="26" rx="5" fill="#a9caff"/><path d="M3 35h42l-3 6H6z" fill="#fff7df"/><path d="M20 16l-6 5 6 5m8-10 6 5-6 5" fill="none"/>',
+ Design:'<path d="M24 5C12 5 4 14 4 25s9 18 19 18c7 0 7-7 11-9 5-2 10 0 10-9C44 14 36 5 24 5z" fill="#ffd9a8"/><circle cx="15" cy="20" r="3.5" fill="#f27e78"/><circle cx="25" cy="13" r="3.5" fill="#f5c94e"/><circle cx="35" cy="20" r="3.5" fill="#78b9ed"/><circle cx="14" cy="32" r="3.5" fill="#91cb91"/>',
+ Finance:'<circle cx="30" cy="17" r="12" fill="#ffe07a"/><circle cx="19" cy="29" r="14" fill="#ffd04e"/><path d="M23 23c-2-3-9-3-9 1 0 5 10 3 10 8 0 4-8 5-11 1m5-16v21" fill="none"/>',
+ Healthcare:'<path d="M18 12V6h12v6" fill="none"/><rect x="5" y="12" width="38" height="29" rx="7" fill="#fff9ec"/><path d="M20 18h8v6h6v7h-6v6h-8v-6h-6v-7h6z" fill="#f28d87" stroke-width="2"/>',
+ Trades:'<path d="M8 31v-6c0-10 7-17 16-17s16 7 16 17v6" fill="#ffd04e"/><path d="M20 9h8v22h-8z" fill="#ffe99b"/><path d="M4 31h40v8H4z" fill="#f5b83e"/>',
+ Sales:'<path d="M17 16l23-10v34L17 31z" fill="#ffab80"/><rect x="5" y="16" width="13" height="15" rx="4" fill="#fff7df"/><path d="M13 31l4 11h8l-3-12" fill="#a9caff"/>',
+ Marketing:'<path d="M17 16l23-10v34L17 31z" fill="#ffab80"/><rect x="5" y="16" width="13" height="15" rx="4" fill="#fff7df"/><path d="M13 31l4 11h8l-3-12" fill="#a9caff"/>',
+ Media:'<path d="M6 15h9l4-7h11l4 7h8v26H6z" fill="#c5b1f4"/><circle cx="24" cy="27" r="9" fill="#fff7df"/><circle cx="24" cy="27" r="4" fill="#8fcfff"/>',
+ Legal:'<path d="M24 6v34M13 42h22M8 13h32" fill="none"/><path d="M12 13L4 29h16zM36 13l-8 16h16z" fill="#ffd878"/><circle cx="24" cy="7" r="3" fill="#ffd878"/>',
+ Operations:'<rect x="9" y="7" width="30" height="36" rx="5" fill="#ffdf9c"/><rect x="17" y="4" width="14" height="8" rx="3" fill="#fff7df"/><path d="M16 22l4 4 11-11M16 34h16" fill="none"/>',
+ Education:'<path d="M4 16l20-10 20 10-20 11z" fill="#b8a5ee"/><path d="M12 21v12c8 7 16 7 24 0V21M44 16v17" fill="#d8cbf7"/>'
+};
+
+function jaSurvivalIcon(name,cls){
+ return '<svg class="survival-icon '+(cls||"")+'" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'+(jaSurvivalIcons[name]||jaSurvivalIcons.Operations)+'</svg>';
+}
+
+function jaSurvivalPack(job){
+  const prompts=jaSurvivalPrompts(job);
+  const analysis=pe(job);
+  const top=analysis.top;
+  const ranked=[...analysis.rows].sort((a,b)=>b.pct-a.pct);
+  const buddy=ranked.find(m=>m.id!==top.id)||ranked[0];
+  const categories={
+    Tech:["Code kit","#c9ddff"],Design:["Art studio","#ffd6bd"],Finance:["Money kit","#ffe89a"],
+    Healthcare:["Care kit","#ffd0cb"],Trades:["Workshop","#ffe396"],Sales:["Sales kit","#ffd6bd"],
+    Marketing:["Marketing kit","#ffd6bd"],Media:["Media kit","#dfd3ff"],Legal:["Legal kit","#ffe9a8"],
+    Operations:["Ops kit","#d5efd7"],Education:["Study kit","#dfd3ff"]
+  };
+  const category=categories[job.category]?job.category:"Operations";
+  const field=categories[category];
+  const modelColors={claude:"#ffc8a6",astra:"#f4e6c8",gemini:"#cdcdff",grok:"#ddd9d2",deepseek:"#bdd0ff",perplexity:"#bce8e2",mistral:"#ffe48a"};
+  const themes=[
+    {icon:null,label:top.short,color:modelColors[top.id]||"#f4e6c8"},
+    {icon:"toolbox",label:"Daily toolkit",color:"#bde9cd"},
+    {icon:"shield",label:"Human skills",color:"#bfe2fa"},
+    {icon:"rocket",label:"Level up",color:"#ffcfad"},
+    {icon:"crown",label:"Lead the team",color:"#dcccfb"}
+  ];
+  return '<section class="survival-pack" id="survival-prompts" aria-labelledby="survival-title">'+
+    '<div class="survival-head">'+
+      '<div class="survival-meta"><span class="survival-badge">5 COPY-PASTE PROMPTS</span>'+
+      '<button type="button" class="survival-copy-all" data-survival-copy="all">Copy all 5</button></div>'+
+      '<div class="survival-hero">'+
+        '<div class="survival-heading">'+
+          '<h2 id="survival-title">2027 AI Survival Prompt Pack</h2>'+
+          '<div class="survival-job" style="--field:'+field[1]+'">'+jaSurvivalIcon(category)+'<span>'+te(job.title)+'</span></div>'+
+          '<p class="survival-intro">Copy a prompt and fill in the brackets.</p>'+
+        '</div>'+
+        '<div class="survival-crew" aria-hidden="true">'+
+          '<span class="survival-crew-back"></span>'+
+          jaSurvivalPlush(buddy.id,"survival-buddy")+
+          jaSurvivalPlush(top.id,"survival-main")+
+          '<span class="survival-crew-charm" style="--field:'+field[1]+'">'+jaSurvivalIcon(category)+'</span>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="survival-grid">'+
+      prompts.map((p,i)=>{
+        const theme=themes[i];
+        return '<article class="survival-card survival-card-'+(i+1)+'">'+
+        '<div class="survival-stickers"><span class="survival-toy" aria-hidden="true">'+
+          (i===0?jaSurvivalPlush(top.id,""):jaSurvivalIcon(theme.icon))+
+          '<span class="survival-mini" style="--field:'+field[1]+'">'+jaSurvivalIcon(category)+'</span>'+
+        '</span><div class="survival-tags">'+
+          '<span class="survival-tag" style="--tag:'+theme.color+'">'+te(theme.label)+'</span>'+
+
+        '</div>'+
+        '<button type="button" class="survival-copy" data-survival-copy="'+i+'" aria-label="Copy prompt '+(i+1)+': '+te(p.title)+'">Copy</button></div>'+
+        '<h3>'+te(p.title)+'</h3>'+
+        '<div class="survival-details"><p class="survival-preview">'+te(p.preview)+'</p>'+
+        '<details><summary>Read full prompt</summary><div class="survival-full">'+te(p.text)+'</div></details></div>'+
+      '</article>';
+      }).join("")+
+    '</div>'+
+    '<div class="survival-status" role="status" aria-live="polite"></div>'+
+    '<div class="survival-footer"><p>New free AI prompt packs &amp; tools drop weekly on @0xTimQ</p>'+
+      '<a href="https://x.com/0xTimQ" target="_blank" rel="noopener noreferrer">Follow @0xTimQ ↗</a></div>'+
+  '</section>';
+}
+
+function jaSurvivalFallbackCopy(text){
+  const active=document.activeElement;
+  const selection=window.getSelection();
+  const ranges=[];
+  if(selection){for(let i=0;i<selection.rangeCount;i++)ranges.push(selection.getRangeAt(i));}
+  const area=document.createElement("textarea");
+  area.value=text;
+  area.setAttribute("aria-hidden","true");
+  area.style.cssText="position:fixed;top:0;left:0;width:2px;height:2px;padding:0;border:0;opacity:0;font-size:16px;pointer-events:none;";
+  let copied=false;
+  const onCopy=e=>{
+    if(e.clipboardData){
+      e.clipboardData.setData("text/plain",text);
+      e.preventDefault();
+      copied=true;
+    }
+  };
+  try{
+    document.body.appendChild(area);
+    area.focus({preventScroll:true});
+    area.select();
+    const range=document.createRange();
+    range.selectNodeContents(area);
+    if(selection){selection.removeAllRanges();selection.addRange(range);}
+    area.setSelectionRange(0,text.length);
+    document.addEventListener("copy",onCopy);
+    const ok=document.execCommand("copy");
+    return ok||copied;
+  }catch(_){
+    return false;
+  }finally{
+    document.removeEventListener("copy",onCopy);
+    area.remove();
+    if(active&&active.isConnected&&typeof active.focus==="function"){try{active.focus({preventScroll:true});}catch(_){}}
+    if(selection){try{selection.removeAllRanges();ranges.forEach(r=>selection.addRange(r));}catch(_){}}
+  }
+}
+
+const jaSurvivalTimers=new WeakMap();
+document.addEventListener("click",async event=>{
+  const button=event.target&&event.target.closest?event.target.closest("[data-survival-copy]"):null;
+  if(!button||!o.job)return;
+  const prompts=jaSurvivalPrompts(o.job);
+  const key=button.getAttribute("data-survival-copy");
+  const text=key==="all"
+    ?"2027 AI Survival Prompt Pack: "+o.job.title+"\n\n"+prompts.map((p,i)=>(i+1)+". "+p.title+"\n\n"+p.text).join("\n\n--------------------\n\n")
+    :(prompts[Number(key)]||{}).text;
+  if(!text)return;
+  const pack=button.closest(".survival-pack");
+  let ok=false;
+  try{
+    if(navigator.clipboard&&typeof navigator.clipboard.writeText==="function"){
+      await navigator.clipboard.writeText(text);
+      ok=true;
+    }
+  }catch(_){ok=false;}
+  if(!ok)ok=jaSurvivalFallbackCopy(text);
+  const status=pack&&pack.querySelector(".survival-status");
+  const manual=pack&&pack.querySelector(".survival-manual");
+  if(manual)manual.remove();
+  if(!ok){
+    if(status){
+      status.textContent="Couldn't copy automatically. Select the text below and copy it.";
+      const area=document.createElement("textarea");
+      area.className="survival-manual";
+      area.readOnly=true;
+      area.value=text;
+      area.setAttribute("aria-label","Prompt text to copy manually");
+      status.after(area);
+      area.focus({preventScroll:true});
+      area.select();
+      area.setSelectionRange(0,text.length);
+    }
+    return;
+  }
+  clearTimeout(jaSurvivalTimers.get(button));
+  button.textContent="Copied ✓";
+  button.classList.add("is-copied");
+  if(status)status.textContent=key==="all"?"All 5 prompts copied.":"Prompt copied.";
+  jaSurvivalTimers.set(button,setTimeout(()=>{
+    button.textContent=key==="all"?"Copy all 5":"Copy";
+    button.classList.remove("is-copied");
+    if(status&&!pack.querySelector(".survival-manual"))status.textContent="";
+    jaSurvivalTimers.delete(button);
+  },1800));
+});
