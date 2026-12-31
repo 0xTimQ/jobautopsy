@@ -2992,11 +2992,11 @@ function kt(){return[...ee].sort((a,n)=>n.exposure-a.exposure||a.title.localeCom
     </div>
   `}function Lt(){if(o.gateStep===1&&!o.verifying){try{const ts=Number(localStorage.getItem("ja_step1_ts")||0);if(ts&&Date.now()-ts>=3500&&Date.now()-ts<18e5){o.gateStep=2;o.awaitingPro=!0}}catch(_){}}return o.gateStep===1?`
       <div class="gate-panel" id="gate">
-        <div class="gate-meta">Step 1 of 2 · Required</div>
-        <h2>Follow @0xTimQ</h2>
-        <p>I drop a new free AI tool every week on X. Follow @0xTimQ to enter Job Autopsy &amp; unlock the 90-day 2027 Escape Kit.</p>
+        <div class="gate-meta">2027 Job Autopsy · Free Access</div>
+        <h2>See your 2027 AI risk: ??%</h2>
+        <p>Follow @0xTimQ to unlock your exact % risk, salary at risk &amp; 2030 timeline.</p>
         ${jaGateTeaser()}
-        <a class="solid blue wide" id="follow-btn" href="${Ve}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Follow @0xTimQ on X ↗</a>
+        <a class="solid blue wide" id="follow-btn" href="${Ve}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Follow @0xTimQ &amp; Unlock Score ↗</a>
         ${o.verifying?`<div class="progress"><i style="width:${o.verifyPct}%"></i></div><p class="gate-meta">Verifying in 5 seconds...</p>`:""}
       </div>
     `:`
@@ -3020,8 +3020,8 @@ function kt(){return[...ee].sort((a,n)=>n.exposure-a.exposure||a.title.localeCom
       <div class="entry-shell">
         <aside class="entry-preview">
           <canvas id="entry-art" width="640" height="360" aria-hidden="true"></canvas>
-          <p class="entry-free">$0 Free forever</p>
-          <p class="entry-meta">7 AI models • 55+ jobs • 90-day 2027 Escape Kit</p>
+          <p class="entry-free">35,000+ jobs audited for 2027</p>
+          <p class="entry-meta">7 AI models · 105+ jobs · 2026–2030 timeline</p>
         </aside>
         ${Lt()}
       </div>
@@ -3559,7 +3559,7 @@ function jaGateTeaser(){
    const job=ee.find(j=>j.id===item[0]);
    return job?'<span class="gate-teaser-pill">'+te(item[1])+' <span aria-hidden="true">·</span> <b class="'+(job.exposure>=75?"high":"medium")+'">'+job.exposure+'%</b></span>':'';
  }).join("")+
- '</div><div class="gate-teaser-line">'+ee.length+'+ jobs · any custom role · 5 AI survival prompts</div></div>';
+ '</div><div class="gate-teaser-locked"><b class="gate-teaser-own">Your job</b><span class="gate-teaser-hidden" aria-hidden="true"><span class="gate-teaser-secret">78% risk</span><span class="gate-teaser-secret">$64,200/yr</span></span><span class="gate-teaser-lock"><svg aria-hidden="true" width="10" height="11" viewBox="0 0 12 14" fill="none"><rect x="1.5" y="6" width="9" height="6.5" rx="1.7" fill="currentColor"/><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Locked</span></div><div class="gate-teaser-line">'+ee.length+'+ jobs · any custom role · 5 AI survival prompts</div></div>';
 }
 function jaPersonal(job){
  if(!o.jaPersonal||o.jaPersonal.job!==job)o.jaPersonal={job:job,off:Object.create(null)};
