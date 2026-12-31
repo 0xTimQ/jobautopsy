@@ -20,8 +20,8 @@
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="./assets/crew.webp" as="image" type="image/webp" />
     <link rel="preload" href="./assets/team.webp" as="image" type="image/webp" />
-    <script type="module" crossorigin src="./assets/index-BYEnEmqf.js?v=20261230-22"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-yw1zGUy9.css?v=20261230-22">
+    <script type="module" crossorigin src="./assets/index-BYEnEmqf.js?v=20261231-1"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-yw1zGUy9.css?v=20261231-1">
       <script data-goatcounter="https://timjob.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
@@ -56,6 +56,81 @@
             gcEvent("skip-bonus", "Gate Skip Bonus");
           }
         }, true);
+      })();
+    </script>
+
+    <script>
+      /* ny-snow */
+      (function () {
+        if (window.__nySnow) return;
+        window.__nySnow = true;
+        function start() {
+          var c = document.createElement("canvas");
+          c.id = "ny-snow";
+          c.setAttribute("aria-hidden", "true");
+          c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40;";
+          document.body.appendChild(c);
+          var ctx = c.getContext("2d");
+          var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+          var flakes = [], W = 0, H = 0, dpr = 1, last = 0, raf = 0;
+          function resize() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            W = window.innerWidth; H = window.innerHeight;
+            c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            var n = W < 600 ? 16 : 26;
+            while (flakes.length < n) flakes.push(make(true));
+            flakes.length = n;
+          }
+          function make(init) {
+            return {
+              x: Math.random() * W,
+              y: init ? Math.random() * H : -8,
+              r: 1.6 + Math.random() * 2.4,
+              vy: 14 + Math.random() * 16,
+              sway: 6 + Math.random() * 10,
+              ph: Math.random() * Math.PI * 2,
+              sp: 0.5 + Math.random() * 0.6,
+              a: 0.55 + Math.random() * 0.35
+            };
+          }
+          function draw() {
+            ctx.clearRect(0, 0, W, H);
+            for (var i = 0; i < flakes.length; i++) {
+              var f = flakes[i];
+              var x = f.x + Math.sin(f.ph) * f.sway;
+              ctx.beginPath();
+              ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
+              ctx.fillStyle = "rgba(255,255,255," + f.a + ")";
+              ctx.fill();
+              ctx.lineWidth = 0.8;
+              ctx.strokeStyle = "rgba(150,124,70," + (f.a * 0.28) + ")";
+              ctx.stroke();
+            }
+          }
+          function tick(ts) {
+            var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0.016;
+            last = ts;
+            for (var i = 0; i < flakes.length; i++) {
+              var f = flakes[i];
+              f.y += f.vy * dt;
+              f.ph += f.sp * dt;
+              if (f.y - f.r > H) { flakes[i] = make(false); }
+            }
+            draw();
+            raf = requestAnimationFrame(tick);
+          }
+          function run() {
+            cancelAnimationFrame(raf);
+            last = 0;
+            if (mq.matches) { draw(); } else { raf = requestAnimationFrame(tick); }
+          }
+          window.addEventListener("resize", function () { resize(); if (mq.matches) draw(); });
+          if (mq.addEventListener) mq.addEventListener("change", run);
+          resize();
+          run();
+        }
+        if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
       })();
     </script>
   </body>
