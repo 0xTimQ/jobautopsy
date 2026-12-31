@@ -4041,9 +4041,28 @@ document.addEventListener("click",event=>{
 
 
 
-;(function(){
+ ;(function(){
 var img=null, ready=false;
-function load(){if(img)return;img=new Image();img.onload=function(){ready=true};img.src="./assets/ny-santa-plush.webp?v=20261231-2";}
+function redrawGate(){
+  var a=document.querySelector("#entry-art");
+  if(!a||!ready)return;
+  var n=a.getContext("2d");
+  function ld(src){return new Promise(function(res,rej){var im=new Image();im.onload=function(){res(im)};im.onerror=rej;im.src=src;});}
+  Promise.all([ld("./assets/crew.webp"),ld("./assets/team.webp")]).then(function(pair){
+    var r=pair[0], e=pair[1];
+    if(!document.querySelector("#entry-art"))return;
+    n.clearRect(0,0,a.width,a.height);
+    var i=[[r,49,636,545,592,78,300,150],[r,18,0,594,625,190,318,210],[r,612,628,618,605,330,330,230],[r,664,0,545,623,470,312,200],[e,23,1,607,622,575,300,155]];
+    for(var q=0;q<i.length;q++){
+      var m=i[q][0], y=i[q][1], b=i[q][2], S=i[q][3], g=i[q][4], P=i[q][5], D=i[q][6], k=i[q][7];
+      var L=k*S/g;
+      n.drawImage(m,y,b,S,g,P-L/2,D-k,L,k);
+      var nyI=[[49,636],[18,0],[612,628],[664,0],[23,1]].findIndex(function(z){return z[0]===y&&z[1]===b});
+      n.save();n.translate(P,D);window.nySantaHat(n,[2,0,3,1,4][nyI],L,k);n.restore();
+    }
+  }).catch(function(){});
+}
+function load(){if(img)return;img=new Image();img.onload=function(){ready=true;redrawGate();setTimeout(redrawGate,400);setTimeout(redrawGate,1400);};img.src="./assets/ny-santa-plush.webp?v=20261231-3";}
 window.nySantaHat=function(t,idx,O,E){try{
 load();
 if(!ready)return;
@@ -4052,4 +4071,5 @@ var c=C[idx];if(!c)return;var hw=O*c[2];
 t.save();t.translate(-O/2+c[0]*O,-E+c[1]*E);t.rotate(c[3]);if(c[4])t.scale(-1,1);t.scale(hw,hw);
 t.drawImage(img,-0.84,-1.16,2.0,1.68);
 t.restore();}catch(e){}};
+load();
 })();
