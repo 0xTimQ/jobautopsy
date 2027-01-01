@@ -566,3 +566,8 @@
  .entry-gate .gate-panel h2{font-size:35px;line-height:1}
 }
 .gate-teaser-secret{background:#ffe58a;color:#1a1613;font-weight:900}
+
+.brand-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.creator-credit{font-size:14px;font-weight:700;color:inherit;opacity:.72;text-decoration:none;white-space:nowrap;transition:opacity .2s,color .2s}
+.creator-credit:hover,.creator-credit:focus-visible{opacity:1;color:var(--cobalt);text-decoration:underline}
+@media(max-width:480px){.brand-wrap{gap:8px}.creator-credit{font-size:12px}}
